@@ -139,7 +139,7 @@ signiert. Android-Auto-Code, -Manifest und -Ressourcen liegen in `app/src/full/`
 | `tools/android-auto-test.bat`, `tools/dhu-fodrive.ini` | Startet die DHU (adb forward 5277, 1280×720, Touch). Kopie liegt als „Android Auto Test.bat“ auf dem Desktop |
 | `FoDrive.apk` | Zuletzt gebaute Release-APK mit Android Auto (`full`, Debug-Key) |
 | `FoDrive-Lite.apk` | Zuletzt gebaute Release-APK ohne Android Auto (`lite`, Debug-Key) |
-| `README.md`, `README.de.md`, `docs/banner.svg` | Projekt-README im Racing-Look (für GitHub, inkl. Hinweis „Mit KI entwickelt“): `README.md` = Englisch (Standard auf GitHub), `README.de.md` = Deutsch, gegenseitig verlinkt – **Änderungen immer in beiden pflegen**. Banner ist ein handgebautes SVG mit Tacho |
+| `README.md`, `docs/banner.svg` | Projekt-README im Racing-Look auf **Englisch** (für GitHub, inkl. „Built with AI“ und Lizenz); Banner ist ein handgebautes SVG mit Tacho, ebenfalls englisch |
 | `LICENSE`, `NOTICE` | Apache License 2.0 (Originaltext von apache.org, nicht verändern) + NOTICE mit Urheber „Pommesmajo08“, KI-Hinweis und Pflicht zur Kennzeichnung bei Weiterentwicklungen |
 
 **Bibliotheken:** Compose BOM 2024.12.01 (Material3, material-icons-extended), activity-compose 1.9.3,
