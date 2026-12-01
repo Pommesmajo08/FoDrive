@@ -139,20 +139,7 @@ Vollbremsung auf 100 km wiegt also weniger als auf 5 km.
 
 ## 🚗 Android Auto
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│                                   FODRIVE        ● REC 12:48 │
-│        ╭───────────╮              ─────────────────────────  │
-│     ╭─╯     170     ╰─╮           ╭─────╮   LÄNGS   +0,32 g  │
-│    │       KM/H        │          │  ●  │   QUER    −0,18 g  │
-│    │      MAX 199      │          ╰─────╯   MAX      0,61 g  │
-│     ╲                 ╱           ┌───────────┬───────────┐  │
-│                                   │ 42,7 km   │ 0:38:12   │  │
-│                                   │ Ø 67 km/h │ Score 91  │  │
-│                                   ├───────────┴───────────┤  │
-│                                   │  ■  FAHRT BEENDEN     │  │
-└──────────────────────────────────────────────────────────────┘
-```
+<img src="docs/scr.png" alt="FoDrive – Fahrten-Tracker mit GPS, G-Kräften und Android Auto" width="100%"/>
 
 - **Alle Daten kommen vom Handy** – das Auto muss nichts liefern, jedes Android-Auto-fähige Fahrzeug funktioniert.
 - Großer, **immer sichtbarer Start/Stopp-Button** direkt im Dashboard.
