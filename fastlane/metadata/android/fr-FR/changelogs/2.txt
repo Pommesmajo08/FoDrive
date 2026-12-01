@@ -1,1 +1,0 @@
-Première version sur le Play Store : compteur en direct, G-mètre, chrono 0–100, score de conduite, carte, stats. En 5 langues.

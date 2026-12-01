@@ -5,6 +5,7 @@ local.properties
 *.iml
 .kotlin/
 FoDrive.apk
+FoDrive-Lite.apk
 *.aab
 
 # Signatur-Geheimnisse – niemals committen

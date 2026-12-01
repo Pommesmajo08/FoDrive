@@ -1,0 +1,26 @@
+FoDrive
+Copyright 2026 Pommesmajo08
+
+Original project: FoDrive – Fahrten-Tracker mit GPS, G-Kräften und Android Auto
+Developed with the help of AI (Claude by Anthropic).
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+------------------------------------------------------------------------
+Hinweis für Weiterentwicklungen / Note for derivative works
+
+Diese Datei muss gemäß Abschnitt 4 (d) der Apache License 2.0 in jeder
+Weitergabe der Software oder einer davon abgeleiteten Version enthalten
+sein. Abgeleitete Versionen müssen außerdem geänderte Dateien deutlich als
+geändert kennzeichnen (Abschnitt 4 (b)) und dürfen nicht den Eindruck
+erwecken, vom ursprünglichen Urheber zu stammen oder von ihm unterstützt
+zu werden (Abschnitt 6). Eine Veröffentlichung unter eigenem Namen ist nur
+mit deutlichem Hinweis auf das Originalprojekt „FoDrive“ und dessen
+Urheber erlaubt.
+
+This file must be included with every distribution of the software or of
+any derivative work, as required by section 4 (d) of the Apache License 2.0.
+Derivative works must also mark modified files as changed (section 4 (b))
+and must not imply endorsement by or origin from the original author
+(section 6). Publishing under your own name is only permitted with a clear
+reference to the original project "FoDrive" and its author.

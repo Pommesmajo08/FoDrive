@@ -12,13 +12,13 @@ Sprache der App und der Kommunikation mit dem Nutzer: **Deutsch**.
 ## 1. Schnellstart
 
 ```bat
-:: Private Version (mit Android Auto, Debug-Key) bauen
+:: Version MIT Android Auto bauen
 gradlew.bat assembleFullRelease
 :: Ergebnis: app\build\outputs\apk\full\release\app-full-release.apk  (manuell als FoDrive.apk ins Projektroot kopieren)
 
-:: Play-Store-Bundle (ohne Android Auto, Upload-Schlüssel) – Details: docs\play-store\README.md
-gradlew.bat bundlePlayRelease
-:: Ergebnis: app\build\outputs\bundle\playRelease\app-play-release.aab  (Kopie: FoDrive-play.aab)
+:: Version OHNE Android Auto („FoDrive Lite“, Paket de.fodrive.app.lite)
+gradlew.bat assembleLiteRelease
+:: Ergebnis: app\build\outputs\apk\lite\release\app-lite-release.apk  (Kopie: FoDrive-Lite.apk)
 
 :: Testversion parallel zur installierten App (Paket de.fodrive.app.beta, „FoDrive Beta“)
 gradlew.bat assembleFullBeta
@@ -103,13 +103,14 @@ sichtbarer, selbst gezeichneter START/STOPP-Button.
 
 ## 4. Architektur & Dateien
 
-Paket `de.fodrive.app`, minSdk 26, target/compileSdk 36 (Play-Pflicht seit 31.08.2026; AGP 8.7 mit `android.suppressUnsupportedCompileSdk=36`), Kotlin 2.0.21, AGP 8.7.3, KSP.
+Paket `de.fodrive.app`, minSdk 26, target/compileSdk 36 (AGP 8.7 mit `android.suppressUnsupportedCompileSdk=36`), Kotlin 2.0.21, AGP 8.7.3, KSP.
 Kein ViewModel-Layer – Composables lesen direkt aus `Graph` (Service-Locator) und `LiveState`.
 
-**Produkt-Varianten (Dimension `dist`):** `play` = Play Store, ohne Android Auto, signiert mit Upload-Schlüssel
-(`keystore.properties`, nicht im Repo); `full` = privat, mit Android Auto, Debug-Key. Android-Auto-Code, -Manifest
-und -Ressourcen liegen in `app/src/full/`, alles andere in `app/src/main/`. `androidx.car.app` ist `fullImplementation`.
-Build-Typ `beta` (beide Varianten) = Paket `.beta`, Name „FoDrive Beta“, Debug-Key.
+**Produkt-Varianten (Dimension `dist`):** `full` = mit Android Auto (Paket `de.fodrive.app`, „FoDrive“);
+`lite` = ohne Android Auto (Paket `de.fodrive.app.lite`, „FoDrive Lite“, parallel installierbar). Beide mit Debug-Key
+signiert. Android-Auto-Code, -Manifest und -Ressourcen liegen in `app/src/full/`, alles andere in `app/src/main/`.
+`androidx.car.app` ist `fullImplementation`. Build-Typ `beta` (beide Varianten) = Paket `.beta`, Name „FoDrive Beta“.
+**Die App wird nicht im Play Store veröffentlicht** (Entscheidung des Nutzers) – kein Upload-Schlüssel, kein AAB.
 
 | Datei | Zweck |
 |---|---|
@@ -136,12 +137,10 @@ Build-Typ `beta` (beide Varianten) = Paket `.beta`, Name „FoDrive Beta“, Deb
 | `full: car/DashboardScreen.kt` | `NavigationTemplate` mit ActionStrip (Start/Stopp), registriert den SurfaceCallback, Berechtigungen/Start des Service |
 | `full: car/DashboardRenderer.kt` | `SurfaceCallback`: zeichnet mit `android.graphics.Canvas` bei ~30 fps Tacho, G-Meter, Kacheln und den Button; `onClick(x, y)` löst Start/Stopp aus |
 | `tools/android-auto-test.bat`, `tools/dhu-fodrive.ini` | Startet die DHU (adb forward 5277, 1280×720, Touch). Kopie liegt als „Android Auto Test.bat“ auf dem Desktop |
-| `FoDrive.apk` | Zuletzt gebaute private Release-APK (`full`, mit Debug-Key signiert) |
-| `FoDrive-play.aab` | Zuletzt gebautes Play-Store-Bundle (`play`, Upload-Schlüssel) |
-| `docs/play-store/` | Release-Checkliste (`README.md`), Store-Grafiken (Icon 512, Feature-Grafik 1024×500, HTML-Quellen) |
-| `docs/privacy-policy.md` | Datenschutzerklärung DE/EN (E-Mail noch eintragen, dann hosten) |
-| `fastlane/metadata/android/<sprache>/` | Store-Texte (Titel, Kurz-/Langbeschreibung, Changelogs) in 5 Sprachen |
-| `README.md`, `docs/banner.svg` | Projekt-README im Racing-Look (für GitHub); Banner ist ein handgebautes SVG mit Tacho |
+| `FoDrive.apk` | Zuletzt gebaute Release-APK mit Android Auto (`full`, Debug-Key) |
+| `FoDrive-Lite.apk` | Zuletzt gebaute Release-APK ohne Android Auto (`lite`, Debug-Key) |
+| `README.md`, `README.de.md`, `docs/banner.svg` | Projekt-README im Racing-Look (für GitHub, inkl. Hinweis „Mit KI entwickelt“): `README.md` = Englisch (Standard auf GitHub), `README.de.md` = Deutsch, gegenseitig verlinkt – **Änderungen immer in beiden pflegen**. Banner ist ein handgebautes SVG mit Tacho |
+| `LICENSE`, `NOTICE` | Apache License 2.0 (Originaltext von apache.org, nicht verändern) + NOTICE mit Urheber „Pommesmajo08“, KI-Hinweis und Pflicht zur Kennzeichnung bei Weiterentwicklungen |
 
 **Bibliotheken:** Compose BOM 2024.12.01 (Material3, material-icons-extended), activity-compose 1.9.3,
 lifecycle 2.8.7, navigation-compose 2.8.5, Room 2.6.1 (KSP 2.0.21-1.0.28), coroutines 1.9.0,
@@ -169,7 +168,7 @@ Konvention: `gLong` + = beschleunigen, − = bremsen; `gLat` + = rechts. Im G-Me
 
 **Android Auto**
 - Nur Navigations-Apps bekommen eine freie Zeichenfläche → FoDrive meldet sich als `category.NAVIGATION`.
-  **Damit nicht Play-Store-tauglich** → nur in der Variante `full`, privat nutzbar: In Android Auto Entwicklermodus (10× auf „Version“)
+  **Damit nicht Play-Store-tauglich** → nur in der Variante `full`, nur privat nutzbar: In Android Auto Entwicklermodus (10× auf „Version“)
   und **„Unbekannte Quellen“** aktivieren.
 - **Alle Daten kommen vom Handy.** Das Auto des Nutzers liefert keine Fahrzeugdaten – eine CarInfo-Anbindung
   (Tacho/Tank/km) wurde gebaut und auf Wunsch wieder entfernt. Nicht wieder einbauen.
@@ -215,9 +214,7 @@ Konvention: `gLong` + = beschleunigen, − = bremsen; `gLat` + = rechts. Im G-Me
 3. Echte Fahrt: Plausibilität der G-Kräfte, der Kalibrierung, der 0–100-Messung und der Harsh-Event-Schwellen.
 
 **Bekannte Einschränkungen / Ideen:**
-- Upload-Schlüssel für den Play Store: `%USERPROFILE%\.android\fodrive-upload.jks` + `keystore.properties` (Passwort) –
-  **beides sichern** und am Heim-PC ins Projekt kopieren. Ohne die Datei ist `bundlePlayRelease` unsigniert.
-- Private Release-APK (`full`) ist mit dem **Debug-Key** signiert (`signingConfig = debug` in `app/build.gradle.kts`) – für private
+- Release-APKs (`full` und `lite`) sind mit dem **Debug-Key** signiert (`signingConfig = debug` in `app/build.gradle.kts`) – für private
   Nutzung okay, für Updates auf anderen PCs: Debug-Keystore liegt in `%USERPROFILE%\.android\debug.keystore`.
   **Zuhause wird ein anderer Debug-Key erzeugt → Installation über die alte App schlägt fehl** (Signaturkonflikt).
   Lösung: `debug.keystore` vom Arbeits-PC mitnehmen oder die App vorher deinstallieren (löscht die Fahrten!).
@@ -241,6 +238,7 @@ DHU-Konfiguration: `tools\dhu-fodrive.ini` (1280×720, 160 dpi, Touch, Nachtmodu
 
 ## 8. Stolperfallen für Agenten (Windows)
 
+- Android Auto DHU: Stabiler Kanal liefert nur 2.0 (Build 2022, funktioniert mit aktuellem Android Auto nicht mehr zuverlässig) → **DHU 2.1 aus dem Beta-Kanal**: `sdkmanager --channel=1 "extras;google;auto"`. DHU liest Befehle von der Konsole und beendet sich ohne stdin → immer im eigenen Fenster starten (`tools/android-auto-test.bat`, findet SDK und .ini selbst).
 - `sdkmanager --licenses` per PowerShell-Pipe funktioniert nicht → in Git Bash `yes | cmd //c sdkmanager.bat --licenses`.
 - `local.properties` mit Forward-Slashes schreiben; ein `echo` mit Backslashes in Bash erzeugte einen ungültigen Pfad.
 - `sed` mit Windows-Pfaden in Ersetzungen vermeiden (`\U`, `\f`, `\t` werden interpretiert) → Python oder Edit-Tool nutzen.

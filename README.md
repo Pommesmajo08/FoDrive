@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="FoDrive – Fahrten-Tracker mit GPS, G-Kräften und Android Auto" width="100%"/>
+<img src="docs/banner.svg" alt="FoDrive – drive tracker with GPS, G-forces and Android Auto" width="100%"/>
+
+<br/>
 
 <br/>
 
@@ -9,57 +11,59 @@
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-Material_3-FF1E2D?style=for-the-badge&logo=jetpackcompose&logoColor=white&labelColor=07070A)
 ![Android Auto](https://img.shields.io/badge/Android_Auto-Dashboard-FF1E2D?style=for-the-badge&logo=androidauto&logoColor=white&labelColor=07070A)
 ![Target SDK](https://img.shields.io/badge/Target_SDK-36-FF1E2D?style=for-the-badge&logo=android&logoColor=white&labelColor=07070A)
-![Sprachen](https://img.shields.io/badge/Sprachen-DE_·_EN_·_FR_·_ES_·_IT-FF1E2D?style=for-the-badge&logo=googletranslate&logoColor=white&labelColor=07070A)
+![Languages](https://img.shields.io/badge/Languages-DE_·_EN_·_FR_·_ES_·_IT-FF1E2D?style=for-the-badge&logo=googletranslate&logoColor=white&labelColor=07070A)
+![License](https://img.shields.io/badge/License-Apache_2.0-FF1E2D?style=for-the-badge&logo=apache&logoColor=white&labelColor=07070A)
+![Built with AI](https://img.shields.io/badge/Built_with_AI-Claude-FF1E2D?style=for-the-badge&logo=anthropic&logoColor=white&labelColor=07070A)
 
-**Der Fahrten-Tracker im Racing-Look.**
-GPS, G-Kräfte, Beschleunigungsmessung und Fahrstil-Analyse – auf dem Handy und im Auto-Display.
+**The drive tracker with a racing look.**
+GPS, G-forces, acceleration timing and driving style analysis – on your phone and on your car's display.
 
-[Features](#-features) · [Sprachen](#-sprachen) · [Android Auto](#-android-auto) · [Installation](#-installation) · [Selbst bauen](#%EF%B8%8F-selbst-bauen) · [Play Store](#-play-store-release) · [Technik](#-technik)
+[Features](#-features) · [Languages](#-languages) · [Android Auto](#-android-auto) · [Installation](#-installation) · [Build it yourself](#%EF%B8%8F-build-it-yourself) · [Tech](#-tech) · [AI](#-built-with-ai) · [License](#-license)
 
 </div>
 
 ---
 
-## 🏁 Auf einen Blick
+## 🏁 At a glance
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### 🔴 Live-Cockpit
-Animierter Tacho mit leuchtendem Bogen, Max-Markierung und Tempo-Limit. Alle Fahrdaten in Echtzeit.
+### 🔴 Live cockpit
+Animated speedometer with a glowing arc, max marker and speed limit. All drive data in real time.
 
 </td>
 <td width="33%" valign="top">
 
-### 🎯 G-Kräfte
-Lageunabhängiges G-Meter: Die App lernt selbst, wo im Auto „vorne“ ist – egal wie das Handy montiert ist.
+### 🎯 G-forces
+Mount-independent G-meter: the app learns by itself where "forward" is in your car – no matter how the phone is mounted.
 
 </td>
 <td width="33%" valign="top">
 
 ### ⏱️ Performance
-Automatische 0–50- und 0–100-km/h-Messung, sobald du aus dem Stand losfährst.
+Automatic 0–50 and 0–100 km/h timing as soon as you pull away from a standstill.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 🗺️ Routen-Analyse
-Dunkle Karte mit nach Tempo eingefärbter Route, Geschwindigkeits- und Höhenprofil, G-G-Diagramm.
+### 🗺️ Route analysis
+Dark map with the route coloured by speed, speed and elevation profile, G-G diagram.
 
 </td>
 <td valign="top">
 
-### 🏆 Fahrstil-Score
-0–100 Punkte für jede Fahrt – starkes Bremsen, Beschleunigen, scharfe Kurven und Rasen kosten Punkte.
+### 🏆 Driving score
+0–100 points for every trip – hard braking, acceleration, sharp corners and speeding cost points.
 
 </td>
 <td valign="top">
 
 ### 🚗 Android Auto
-Vollbild-Dashboard mit Tacho und G-Meter direkt im Auto-Display, Start/Stopp per Fingertipp.
+Full-screen dashboard with speedometer and G-meter right on the car display, start/stop with one tap.
 
 </td>
 </tr>
@@ -69,74 +73,74 @@ Vollbild-Dashboard mit Tacho und G-Meter direkt im Auto-Display, Start/Stopp per
 
 ## ✨ Features
 
-### Während der Fahrt
+### While driving
 | | |
 |---|---|
-| 🏎️ **Tacho** | Skala wächst mit dem Tempo mit, glüht rot bei Überschreitung des Limits |
-| 📍 **GPS-Status** | Genauigkeit in Metern und Anzahl genutzter Satelliten |
-| 📏 **Fahrdaten** | Distanz · Dauer · reine Fahrzeit · Ø gesamt · Ø in Bewegung · Höchstgeschwindigkeit |
-| ⛰️ **Höhe** | Aktuelle Höhe und gesammelte Höhenmeter |
-| 🧭 **Richtung** | Himmelsrichtung (N, NO, O, … – je nach Sprache) |
-| 🎯 **G-Meter** | Längs-, Quer- und Gesamtbeschleunigung mit leuchtender Spur und Spitzenwerten |
-| ⏱️ **Launch-Timer** | Läuft live mit, 0–50 und 0–100 km/h werden automatisch gespeichert |
-| 🔔 **Tempo-Warnung** | Warnton + rote Anzeige bei Überschreitung deines Limits |
-| 🌙 **Hintergrund** | Zeichnet weiter auf, auch bei ausgeschaltetem Bildschirm |
+| 🏎️ **Speedometer** | Scale grows with your speed, glows red when you exceed the limit |
+| 📍 **GPS status** | Accuracy in metres and number of satellites in use |
+| 📏 **Drive data** | Distance · duration · moving time · overall avg · moving avg · top speed |
+| ⛰️ **Altitude** | Current altitude and accumulated climb |
+| 🧭 **Heading** | Compass direction (N, NE, E, … – depending on language) |
+| 🎯 **G-meter** | Longitudinal, lateral and total acceleration with glowing trail and peak values |
+| ⏱️ **Launch timer** | Runs live, 0–50 and 0–100 km/h are saved automatically |
+| 🔔 **Speed warning** | Alert sound + red display when you exceed your limit |
+| 🌙 **Background** | Keeps recording with the screen off |
 
-### Nach der Fahrt
+### After the drive
 | | |
 |---|---|
-| 🗺️ **Karte** | OpenStreetMap im Dark-Look, Route von 🟡 langsam bis 🔴 schnell |
-| 📈 **Diagramme** | Geschwindigkeit, Höhenprofil und Längsbeschleunigung über die Zeit |
-| 🎯 **G-G-Diagramm** | Alle Beschleunigungen der Fahrt als Punktwolke |
-| ⛽ **Kosten** | Geschätzter Verbrauch und Spritkosten (Verbrauch & Preis einstellbar) |
-| ✏️ **Verwalten** | Fahrten umbenennen, löschen und als **GPX** oder **CSV** exportieren |
-| 📊 **Statistik** | Gesamt-km, Fahrzeit, km pro Tag, persönliche Rekorde |
+| 🗺️ **Map** | OpenStreetMap in dark style, route from 🟡 slow to 🔴 fast |
+| 📈 **Charts** | Speed, elevation profile and longitudinal acceleration over time |
+| 🎯 **G-G diagram** | All accelerations of the trip as a scatter plot |
+| ⛽ **Costs** | Estimated fuel used and fuel cost (consumption & price adjustable) |
+| ✏️ **Manage** | Rename, delete and export trips as **GPX** or **CSV** |
+| 📊 **Statistics** | Total km, drive time, km per day, personal records |
 
-### Einstellungen
+### Settings
 | | |
 |---|---|
-| 🌍 **Sprache** | Systemsprache oder fest: Deutsch, English, Français, Español, Italiano – wechselt sofort |
-| 📐 **Einheiten** | km/h oder mph |
-| 🔆 **Display** | Bildschirm während der Aufzeichnung anlassen |
-| 🚨 **Tempo-Limit** | Eigenes Limit mit optionalem Warnton |
-| ⛽ **Fahrzeug** | Verbrauch (l/100 km) und Spritpreis für die Kostenschätzung |
+| 🌍 **Language** | System language or fixed: Deutsch, English, Français, Español, Italiano – switches instantly |
+| 📐 **Units** | km/h or mph |
+| 🔆 **Display** | Keep the screen on while recording |
+| 🚨 **Speed limit** | Your own limit with optional alert sound |
+| ⛽ **Vehicle** | Consumption (l/100 km) and fuel price for the cost estimate |
 
 ---
 
-## 🌍 Sprachen
+## 🌍 Languages
 
-FoDrive spricht **Deutsch, Englisch, Französisch, Spanisch und Italienisch** – auf dem Handy, in der
-Benachrichtigung und im Android-Auto-Dashboard.
+FoDrive speaks **German, English, French, Spanish and Italian** – on the phone, in the notification and on
+the Android Auto dashboard.
 
-- **Systemsprache** (Standard): Die App folgt der Handysprache. Nicht unterstützte Sprachen → Englisch.
-- Oder in den **Einstellungen → Sprache** fest auswählen – die Oberfläche baut sich sofort neu auf.
-- **Zahlen, Datum und Währung** passen sich an: `12,5 km · 1,75 €` auf Deutsch, `12.5 km · €1.75` auf Englisch.
-- Racing-Begriffe wie **START, MAX, REC, LAUNCH** bleiben bewusst in allen Sprachen gleich.
+- **System language** (default): the app follows your phone's language. Unsupported languages → English.
+- Or pick a fixed language in **Settings → Language** – the UI rebuilds instantly.
+- **Numbers, dates and currency** adapt: `12,5 km · 1,75 €` in German, `12.5 km · €1.75` in English.
+- Racing terms like **START, MAX, REC, LAUNCH** intentionally stay the same in every language.
 
 <details>
-<summary><b>➕ Neue Sprache hinzufügen</b></summary>
+<summary><b>➕ Add a new language</b></summary>
 
 <br/>
 
-1. `app/src/main/res/values/strings.xml` (Englisch) nach `values-xx/strings.xml` kopieren und übersetzen
-2. Sprache in `util/Lang.kt` → `Lang.options` eintragen (Name in der eigenen Sprache)
-3. Bauen – Lint bricht den Release-Build ab, falls ein Text fehlt
+1. Copy `app/src/main/res/values/strings.xml` (English) to `values-xx/strings.xml` and translate it
+2. Add the language to `util/Lang.kt` → `Lang.options` (name written in that language)
+3. Build – lint fails the release build if a string is missing
 
 </details>
 
 ---
 
-## 🎯 So funktionieren die G-Kräfte
+## 🎯 How the G-forces work
 
-Ein Handy weiß nicht, wie es im Auto liegt. FoDrive findet es selbst heraus:
+A phone doesn't know how it sits in the car. FoDrive figures it out by itself:
 
 ```mermaid
 flowchart LR
-    A["📱 Sensoren<br/>Schwerkraft + Beschleunigung"] --> B["⬇️ Projektion<br/>auf die Fahrbahn-Ebene"]
-    C["🛰️ GPS<br/>Tempo-Änderung + Kurs"] --> D["🧠 Fahrtrichtung lernen<br/>beim Beschleunigen/Bremsen"]
+    A["📱 Sensors<br/>gravity + acceleration"] --> B["⬇️ Projection<br/>onto the road plane"]
+    C["🛰️ GPS<br/>speed change + course"] --> D["🧠 Learn direction of travel<br/>while accelerating/braking"]
     B --> D
-    D --> E["🎯 Längs-G<br/>Beschleunigen / Bremsen"]
-    D --> F["↔️ Quer-G<br/>Links- / Rechtskurve"]
+    D --> E["🎯 Longitudinal G<br/>accelerating / braking"]
+    D --> F["↔️ Lateral G<br/>left / right turn"]
 
     style A fill:#1A1A21,stroke:#FF1E2D,color:#F4F4F7
     style B fill:#1A1A21,stroke:#FF1E2D,color:#F4F4F7
@@ -146,26 +150,26 @@ flowchart LR
     style F fill:#1A1A21,stroke:#FF4D8D,color:#F4F4F7
 ```
 
-Nach den ersten paar Beschleunigungs- und Bremsvorgängen ist der Sensor kalibriert. Bis dahin zeigt die App
-aus dem GPS berechnete Werte. **Tipp:** Je fester die Halterung, desto genauer das Ergebnis.
+After the first few acceleration and braking manoeuvres the sensor is calibrated. Until then the app shows
+values calculated from GPS. **Tip:** the firmer the mount, the more accurate the result.
 
 ---
 
-## 🏆 Fahrstil-Score
+## 🏆 Driving score
 
-Jede Fahrt startet mit **100 Punkten**. Abzüge werden auf die gefahrene Strecke umgerechnet – eine
-Vollbremsung auf 100 km wiegt also weniger als auf 5 km.
+Every trip starts with **100 points**. Deductions are scaled to the distance driven – so one emergency stop
+weighs less on a 100 km trip than on a 5 km trip.
 
-| Ereignis | Schwelle | Gewicht |
+| Event | Threshold | Weight |
 |---|---|:---:|
-| 🔴 Starkes Bremsen | < −0,35 g | ●●●● |
-| 🟠 Starkes Beschleunigen | > 0,30 g | ●●● |
-| 🩷 Scharfe Kurve | > 0,40 g | ●●● |
-| ⚠️ Zeit über dem Limit | Anteil an der Fahrzeit | bis −40 |
+| 🔴 Hard braking | < −0.35 g | ●●●● |
+| 🟠 Hard acceleration | > 0.30 g | ●●● |
+| 🩷 Sharp corner | > 0.40 g | ●●● |
+| ⚠️ Time above the limit | Share of drive time | up to −40 |
 
 <p>
-<img src="https://img.shields.io/badge/85–100-Entspannt-2BD67B?style=flat-square&labelColor=07070A"/>
-<img src="https://img.shields.io/badge/65–84-Sportlich-FFB020?style=flat-square&labelColor=07070A"/>
+<img src="https://img.shields.io/badge/85–100-Relaxed-2BD67B?style=flat-square&labelColor=07070A"/>
+<img src="https://img.shields.io/badge/65–84-Sporty-FFB020?style=flat-square&labelColor=07070A"/>
 <img src="https://img.shields.io/badge/0–64-Wild-FF1E2D?style=flat-square&labelColor=07070A"/>
 </p>
 
@@ -173,198 +177,189 @@ Vollbremsung auf 100 km wiegt also weniger als auf 5 km.
 
 ## 🚗 Android Auto
 
-<img src="docs/scr.png" alt="FoDrive – Fahrten-Tracker mit GPS, G-Kräften und Android Auto" width="100%"/>
+<img src="docs/scr.png" alt="FoDrive dashboard in Android Auto" width="100%"/>
 
-- **Alle Daten kommen vom Handy** – das Auto muss nichts liefern, jedes Android-Auto-fähige Fahrzeug funktioniert.
-- Großer, **immer sichtbarer Start/Stopp-Button** direkt im Dashboard.
-- Aufnahme am Handy oder im Auto starten – beide Ansichten bleiben synchron.
+- **All data comes from the phone** – the car doesn't need to provide anything, every Android Auto-capable vehicle works.
+- Large, **always visible start/stop button** right on the dashboard.
+- Start recording on the phone or in the car – both views stay in sync.
 
 > [!IMPORTANT]
-> FoDrive nutzt für das Dashboard die Navigations-Schnittstelle von Android Auto. Das ist im Play Store nicht
-> erlaubt – Android Auto gibt es daher nur in der **privaten Variante `full`** (nicht in der Play-Store-Version).
-> Einmalig in der Android-Auto-App aktivieren:
-> 1. Einstellungen → **10× auf „Version“** tippen (Entwicklermodus)
-> 2. ⋮ → Entwicklereinstellungen → **„Unbekannte Quellen“** einschalten
+> FoDrive uses Android Auto's navigation interface for its dashboard and is therefore intended for
+> **private use only**. Android Auto is included in **FoDrive** (`full`), not in **FoDrive Lite**.
+> Enable it once in the Android Auto app:
+> 1. Settings → tap **"Version" 10 times** (developer mode)
+> 2. ⋮ → Developer settings → turn on **"Unknown sources"**
 
 ---
 
 ## 📲 Installation
 
-1. **`FoDrive.apk`** (private Variante mit Android Auto) aufs Handy kopieren (USB, Mail, Cloud …)
-   – oder per USB: `adb install -r FoDrive.apk`
-2. Datei öffnen und **„Installation aus unbekannten Quellen“** erlauben
-3. App starten, Standort und Benachrichtigungen erlauben – fertig 🏁
+FoDrive comes in two versions – both can be installed at the same time:
+
+| APK | App name | Android Auto | Package |
+|---|---|:---:|---|
+| **`FoDrive.apk`** | FoDrive | ✅ | `de.fodrive.app` |
+| **`FoDrive-Lite.apk`** | FoDrive Lite | ❌ | `de.fodrive.app.lite` |
+
+1. Copy the APK you want to your phone (USB, email, cloud …) – or via USB: `adb install -r FoDrive.apk`
+2. Open the file and allow **"Install from unknown sources"**
+3. Launch the app, allow location and notifications – done 🏁
 
 > [!NOTE]
-> Die private APK ist mit dem Debug-Key des jeweiligen PCs signiert. Ein Update von einem anderen PC schlägt mit
-> `INSTALL_FAILED_UPDATE_INCOMPATIBLE` fehl → entweder den `debug.keystore` mitnehmen oder zum Testen die
-> **Beta-Variante** nutzen, die als „FoDrive Beta“ parallel installiert wird (siehe unten).
+> The APKs are signed with the debug key of the PC that built them. Updating from a different PC fails with
+> `INSTALL_FAILED_UPDATE_INCOMPATIBLE` → either bring the `debug.keystore` along or use the **beta variant**
+> for testing, which installs alongside as "FoDrive Beta" (see below).
 
 > [!TIP]
-> Bei Samsung, Xiaomi & Co. die **Akku-Optimierung für FoDrive deaktivieren**, damit lange Fahrten
-> nicht vom Energiesparmodus unterbrochen werden.
+> On Samsung, Xiaomi & co., **disable battery optimisation for FoDrive** so long trips aren't interrupted by
+> power saving.
 
 ---
 
-## 🛠️ Selbst bauen
+## 🛠️ Build it yourself
 
-**Voraussetzungen:** **JDK 17** (neuere JDKs wie 26 laufen nicht mit Gradle 8.9) und Android SDK mit
-**Platform 36** + Build-Tools – am einfachsten über [Android Studio](https://developer.android.com/studio).
-In `local.properties` den SDK-Pfad eintragen: `sdk.dir=C\:/Users/<NAME>/AppData/Local/Android/Sdk`
+**Requirements:** **JDK 17** (newer JDKs such as 26 don't work with Gradle 8.9) and the Android SDK with
+**Platform 36** + build tools – easiest via [Android Studio](https://developer.android.com/studio).
+Set the SDK path in `local.properties`: `sdk.dir=C\:/Users/<NAME>/AppData/Local/Android/Sdk`
 
-### Varianten
+### Variants
 
-| Variante | Android Auto | Signatur | Paket | Wofür |
-|---|:---:|---|---|---|
-| **`full`** | ✅ | Debug-Key | `de.fodrive.app` | Private Nutzung per APK |
-| **`play`** | ❌ | Upload-Schlüssel | `de.fodrive.app` | Google Play Store |
-| **`…Beta`** | wie oben | Debug-Key | `de.fodrive.app.beta` | Test parallel zur installierten App („FoDrive Beta“) |
+| Variant | Android Auto | Package | App name |
+|---|:---:|---|---|
+| **`full`** | ✅ | `de.fodrive.app` | FoDrive |
+| **`lite`** | ❌ | `de.fodrive.app.lite` | FoDrive Lite |
+| **`…Beta`** (build type) | as variant | package + `.beta` | FoDrive Beta – for testing alongside the installed app |
+
+All variants are signed with the debug key and can be installed directly via `adb`.
 
 ```bash
 export JAVA_HOME="C:/Program Files/<JDK 17>"      # Git Bash
 
-# Private Version mit Android Auto
+# Both versions at once
+./gradlew assembleRelease
+
+# With Android Auto
 ./gradlew assembleFullRelease
 # → app/build/outputs/apk/full/release/app-full-release.apk
 
-# Testversion, die neben der normalen App installiert wird
+# Without Android Auto (Lite)
+./gradlew assembleLiteRelease
+# → app/build/outputs/apk/lite/release/app-lite-release.apk
+
+# Test build that installs next to the regular app
 ./gradlew assembleFullBeta
 adb install -r app/build/outputs/apk/full/beta/app-full-beta.apk
-
-# Play-Store-Bundle
-./gradlew bundlePlayRelease
-# → app/build/outputs/bundle/playRelease/app-play-release.aab
 ```
 
 > [!TIP]
-> Meldet Windows „Der Prozess kann nicht auf die Datei zugreifen“, hält der Gradle-Daemon noch Dateien offen:
-> `./gradlew --stop` und erneut bauen.
+> If Windows reports "The process cannot access the file", the Gradle daemon is still holding files open:
+> run `./gradlew --stop` and build again.
 
 <details>
-<summary><b>🖥️ Android Auto am PC testen (Desktop Head Unit)</b></summary>
+<summary><b>🖥️ Test Android Auto on your PC (Desktop Head Unit)</b></summary>
 
 <br/>
 
-1. Im SDK Manager **„Android Auto Desktop Head Unit Emulator“** installieren
-2. Handy per USB verbinden (USB-Debugging an)
-3. In Android Auto: ⋮ → **„Head Unit Server starten“**
-4. `tools/android-auto-test.bat` ausführen (Pfade darin ggf. anpassen)
-5. Im Fenster FoDrive öffnen
+1. Install **"Android Auto Desktop Head Unit Emulator"** in the SDK Manager
+2. Connect the phone via USB (USB debugging on)
+3. In Android Auto: ⋮ → **"Start head unit server"**
+4. Run `tools/android-auto-test.bat` (adjust the paths inside if necessary)
+5. Open FoDrive in the window
 
 </details>
 
 ---
 
-## 🏪 Play-Store-Release
-
-Die Variante **`play`** ist auf die Anforderungen von Google Play zugeschnitten:
-
-- ✅ **Target SDK 36** (Pflicht für neue Apps seit 31.08.2026)
-- ✅ **App Bundle (.aab)**, signiert mit eigenem **Upload-Schlüssel** – Play App Signing übernimmt den Rest
-- ✅ **Ohne Android Auto** (Navigations-Kategorie ist für Nicht-Navi-Apps nicht erlaubt)
-- ✅ Kein Standort im Hintergrund – nur während einer vom Nutzer gestarteten Aufzeichnung
-- ✅ 16-KB-Page-Size-kompatibel, R8-minifiziert
-- ✅ Store-Texte in 5 Sprachen, App-Icon 512 × 512, Feature-Grafik 1024 × 500, Datenschutzerklärung
-
-**Signieren:** Gradle liest den Upload-Schlüssel aus `keystore.properties` im Projektroot
-(**nicht im Repo** – `*.jks`, `*.keystore` und `keystore.properties` stehen in `.gitignore`):
-
-```properties
-storeFile=C:/Users/<NAME>/.android/fodrive-upload.jks
-storePassword=…
-keyAlias=fodrive-upload
-keyPassword=…
-```
-
-> [!CAUTION]
-> Schlüssel **und** `keystore.properties` sicher aufbewahren (Passwortmanager / USB-Stick). Ohne sie können keine
-> Updates hochgeladen werden.
-
-**Vor jedem Upload** `versionCode` in `app/build.gradle.kts` erhöhen und einen Changelog
-`fastlane/metadata/android/<sprache>/changelogs/<versionCode>.txt` anlegen.
-
-| Material | Ort |
-|---|---|
-| 📋 Checkliste für die Play Console (Data Safety, FGS-Deklaration, Testphase …) | [`docs/play-store/README.md`](docs/play-store/README.md) |
-| 🔒 Datenschutzerklärung (DE/EN) | [`docs/privacy-policy.md`](docs/privacy-policy.md) |
-| 📝 Store-Texte (Titel, Kurz- & Langbeschreibung, Changelogs) | [`fastlane/metadata/android/`](fastlane/metadata/android/) |
-| 🎨 App-Icon & Feature-Grafik | [`docs/play-store/graphics/`](docs/play-store/graphics/) |
-
-<p align="center">
-<img src="docs/play-store/graphics/feature-graphic-1024x500.png" alt="FoDrive Feature-Grafik" width="70%"/>
-</p>
-
----
-
-## 🔧 Technik
+## 🔧 Tech
 
 <table>
-<tr><td><b>Sprache & UI</b></td><td>Kotlin 2.0 · Jetpack Compose · Material 3 · eigene Canvas-Grafiken (Tacho, G-Meter, Charts)</td></tr>
-<tr><td><b>Daten</b></td><td>Room (SQLite) · SharedPreferences · Kotlin Coroutines & Flow</td></tr>
-<tr><td><b>Ortung</b></td><td>Android <code>LocationManager</code> (GPS, 1 Hz) – <b>ohne</b> Google Play Services</td></tr>
-<tr><td><b>Sensoren</b></td><td>Schwerkraft- & Linearbeschleunigungs-Sensor (Fallback: Beschleunigungssensor)</td></tr>
-<tr><td><b>Karte</b></td><td>osmdroid + OpenStreetMap, per Farbmatrix in den Dark-Look gebracht</td></tr>
-<tr><td><b>Android Auto</b></td><td>Car App Library 1.4 · NavigationTemplate + eigene Zeichenfläche (nur Variante <code>full</code>)</td></tr>
-<tr><td><b>Hintergrund</b></td><td>Foreground Service (Standort) + WakeLock</td></tr>
-<tr><td><b>Sprachen</b></td><td>Android-String-Ressourcen (5 Sprachen) · eigene Sprachwahl per <code>Lang.wrap()</code> · lokalisierte Zahlen-/Datumsformate</td></tr>
-<tr><td><b>Build</b></td><td>Gradle 8.9 · AGP 8.7.3 · compile/target SDK 36 · min SDK 26 · Produkt-Varianten <code>play</code> / <code>full</code></td></tr>
+<tr><td><b>Language & UI</b></td><td>Kotlin 2.0 · Jetpack Compose · Material 3 · custom Canvas graphics (speedometer, G-meter, charts)</td></tr>
+<tr><td><b>Data</b></td><td>Room (SQLite) · SharedPreferences · Kotlin Coroutines & Flow</td></tr>
+<tr><td><b>Location</b></td><td>Android <code>LocationManager</code> (GPS, 1 Hz) – <b>without</b> Google Play Services</td></tr>
+<tr><td><b>Sensors</b></td><td>Gravity & linear acceleration sensor (fallback: accelerometer)</td></tr>
+<tr><td><b>Map</b></td><td>osmdroid + OpenStreetMap, turned dark with a colour matrix</td></tr>
+<tr><td><b>Android Auto</b></td><td>Car App Library 1.4 · NavigationTemplate + custom drawing surface (<code>full</code> variant only)</td></tr>
+<tr><td><b>Background</b></td><td>Foreground service (location) + WakeLock</td></tr>
+<tr><td><b>Languages</b></td><td>Android string resources (5 languages) · own language picker via <code>Lang.wrap()</code> · localised number/date formats</td></tr>
+<tr><td><b>Build</b></td><td>Gradle 8.9 · AGP 8.7.3 · compile/target SDK 36 · min SDK 26 · product flavors <code>full</code> (with Android Auto) / <code>lite</code> (without)</td></tr>
 </table>
 
 <details>
-<summary><b>📁 Projektstruktur</b></summary>
+<summary><b>📁 Project structure</b></summary>
 
 ```
 app/src/
-├── main/                        Gemeinsamer Code (beide Varianten)
+├── main/                        Shared code (full + lite)
 │   ├── java/de/fodrive/app/
-│   │   ├── FoDriveApp.kt        App-Start, Kanäle, Reparatur unterbrochener Fahrten
-│   │   ├── MainActivity.kt      Navigation & Bottom-Bar, Sprachwechsel
-│   │   ├── data/                💾 Room-Datenbank & Einstellungen
-│   │   ├── tracking/            🛰️ Aufzeichnung, G-Kraft-Schätzung, Fahrt-Berechnung
-│   │   ├── ui/                  🎨 Screens, Tacho, G-Meter, Charts, Karte
-│   │   │   └── theme/           🔴 Farben & Schrift
-│   │   └── util/                🧰 Formatierung, Sprache (Lang), Geo-Mathe, GPX/CSV-Export
-│   └── res/values*/strings.xml  🌍 Texte: Englisch (Standard), -de, -fr, -es, -it
-└── full/                        Nur private Variante
-    ├── AndroidManifest.xml      Android-Auto-Service & -Berechtigungen
-    └── java/…/car/              🚗 Android Auto (Service, Screen, Dashboard-Renderer)
-
-docs/play-store/                 🏪 Release-Checkliste & Store-Grafiken
-docs/privacy-policy.md           🔒 Datenschutzerklärung
-fastlane/metadata/android/       📝 Store-Texte in 5 Sprachen
+│   │   ├── FoDriveApp.kt        App start, channels, repair of interrupted trips
+│   │   ├── MainActivity.kt      Navigation & bottom bar, language switching
+│   │   ├── data/                💾 Room database & settings
+│   │   ├── tracking/            🛰️ Recording, G-force estimation, trip calculation
+│   │   ├── ui/                  🎨 Screens, speedometer, G-meter, charts, map
+│   │   │   └── theme/           🔴 Colours & font
+│   │   └── util/                🧰 Formatting, language (Lang), geo maths, GPX/CSV export
+│   └── res/values*/strings.xml  🌍 Strings: English (default), -de, -fr, -es, -it
+└── full/                        Variant with Android Auto only
+    ├── AndroidManifest.xml      Android Auto service & permissions
+    └── java/…/car/              🚗 Android Auto (service, screen, dashboard renderer)
 ```
 
 </details>
 
 ---
 
-## 🔒 Datenschutz
+## 🔒 Privacy
 
-Alle Fahrten bleiben **ausschließlich auf deinem Handy**. Kein Konto, keine Cloud, kein Tracking.
-Internet wird nur für die Kartenkacheln von OpenStreetMap genutzt. Exportieren kannst du deine Daten
-jederzeit als GPX oder CSV. Details: [Datenschutzerklärung](docs/privacy-policy.md).
+All trips stay **on your phone only**. No account, no cloud, no tracking.
+The internet is only used for OpenStreetMap map tiles. You can export your data at any time as GPX or CSV.
 
 ---
 
 ## 🗺️ Roadmap
 
-- [x] GPS-Tracking mit Live-Cockpit
-- [x] Lageunabhängige G-Kraft-Messung
-- [x] 0–50 / 0–100 km/h, Fahrstil-Score
-- [x] Verlauf, Karte, Diagramme, GPX/CSV-Export
-- [x] Android-Auto-Dashboard
-- [x] Mehrsprachig: Deutsch, Englisch, Französisch, Spanisch, Italienisch
-- [x] Play-Store-Variante (Target SDK 36, App Bundle, Store-Texte & Grafiken)
-- [ ] Veröffentlichung im Play Store (Screenshots, geschlossener Test)
-- [ ] Automatischer Start bei Verbindung mit Android Auto
-- [ ] Fahrten vergleichen & Strecken-Segmente
-- [ ] Backup & Wiederherstellung
-- [ ] Home-Screen-Widget
+- [x] GPS tracking with live cockpit
+- [x] Mount-independent G-force measurement
+- [x] 0–50 / 0–100 km/h, driving score
+- [x] History, map, charts, GPX/CSV export
+- [x] Android Auto dashboard
+- [x] Multilingual: German, English, French, Spanish, Italian
+- [x] Two versions: with Android Auto (FoDrive) and without (FoDrive Lite)
+- [ ] Auto-start when connecting to Android Auto
+- [ ] Compare trips & route segments
+- [ ] Backup & restore
+- [ ] Home screen widget
+
+---
+
+## 🤖 Built with AI
+
+FoDrive was developed with the help of **artificial intelligence** – most of the code, translations,
+graphics and documentation were created with **Claude** (Anthropic). The idea, requirements, design wishes,
+testing on real devices and all decisions came from the human behind the project.
+
+> [!NOTE]
+> AI-generated code can contain bugs. The app has been tested on a real device but is not a certified
+> measuring instrument – values such as G-forces or 0–100 times are estimates.
+
+---
+
+## 📄 License
+
+FoDrive is licensed under the **[Apache License 2.0](LICENSE)**.
+
+| | |
+|---|---|
+| ✅ **Allowed** | Use (including commercially), modify, develop further, redistribute |
+| 📌 **Required** | Include the license and the [`NOTICE`](NOTICE) file · mark modified files as changed |
+| ❌ **Not allowed** | Passing the project off as your own without crediting the original · using the name or brand "FoDrive" for your own versions without attribution |
+
+Anyone who develops FoDrive further and publishes it must make clear that their version is based on
+**FoDrive by Pommesmajo08**.
 
 ---
 
 <div align="center">
 
-<sub>Gebaut mit ❤️ und viel 🔴 · Bitte immer aufmerksam fahren – Messungen nur dort, wo es erlaubt ist.</sub>
+<sub>Built with ❤️, lots of 🔴 and 🤖 AI · © 2026 Pommesmajo08 · Apache 2.0 · Always drive attentively – only take measurements where it is legal.</sub>
 
 </div>

@@ -7,9 +7,23 @@ REM   1. USB-Debugging aktiv, Handy per USB verbunden
 REM   2. Android Auto > Einstellungen > 10x auf "Version" tippen (Entwicklermodus)
 REM   3. Android Auto > Menue (3 Punkte) > "Head Unit Server starten"
 REM ---------------------------------------------------------------
-set SDK=C:\Users\f.fuehring\AndroidDev\sdk
+
+REM SDK suchen: ANDROID_HOME, sonst Standardpfad von Android Studio, sonst alter Arbeits-PC-Pfad
+set SDK=%ANDROID_HOME%
+if "%SDK%"=="" if exist "%LOCALAPPDATA%\Android\Sdk" set SDK=%LOCALAPPDATA%\Android\Sdk
+if "%SDK%"=="" set SDK=%USERPROFILE%\AndroidDev\sdk
+
 set ADB=%SDK%\platform-tools\adb.exe
 set DHU=%SDK%\extras\google\auto\desktop-head-unit.exe
+REM Konfiguration liegt neben diesem Skript
+set INI=%~dp0dhu-fodrive.ini
+
+if not exist "%DHU%" (
+  echo Desktop Head Unit nicht gefunden: %DHU%
+  echo Installieren mit: sdkmanager "extras;google;auto"
+  pause
+  exit /b 1
+)
 
 echo Suche Handy...
 "%ADB%" wait-for-device
@@ -26,5 +40,5 @@ if errorlevel 1 (
 
 echo Starte Desktop Head Unit...
 echo (Falls sich nichts tut: In Android Auto "Head Unit Server starten" pruefen)
-"%DHU%" -c "C:\Users\f.fuehring\Desktop\fodrive\tools\dhu-fodrive.ini"
+"%DHU%" -c "%INI%"
 endlocal
