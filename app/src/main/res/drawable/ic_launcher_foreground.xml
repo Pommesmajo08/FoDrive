@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Glow -->
+    <path android:pathData="M32,66 A24,24 0 1,1 76,66"
+        android:strokeColor="#40FF1E2D" android:strokeWidth="12" android:strokeLineCap="round" />
+    <!-- Skala -->
+    <path android:pathData="M32,66 A24,24 0 1,1 76,66"
+        android:strokeColor="#FF2A2A33" android:strokeWidth="6" android:strokeLineCap="round" />
+    <!-- roter Bogen -->
+    <path android:pathData="M32,66 A24,24 0 0,1 66,40"
+        android:strokeColor="#FFFF1E2D" android:strokeWidth="6" android:strokeLineCap="round" />
+    <!-- Nadel -->
+    <path android:pathData="M54,60 L67,43"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M54,60 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" android:fillColor="#FFFF1E2D" />
+</vector>

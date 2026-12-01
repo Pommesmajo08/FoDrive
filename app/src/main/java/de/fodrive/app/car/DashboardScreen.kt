@@ -1,0 +1,96 @@
+package de.fodrive.app.car
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.car.app.AppManager
+import androidx.car.app.CarContext
+import androidx.car.app.CarToast
+import androidx.car.app.Screen
+import androidx.car.app.model.Action
+import androidx.car.app.model.ActionStrip
+import androidx.car.app.model.CarIcon
+import androidx.car.app.model.Template
+import androidx.car.app.navigation.model.NavigationTemplate
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.IconCompat
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import de.fodrive.app.R
+import de.fodrive.app.tracking.LiveState
+import de.fodrive.app.tracking.TrackingService
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+/** Vollbild-Dashboard für Android Auto mit Start/Stopp-Schaltfläche */
+class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycleObserver {
+
+    private val renderer = DashboardRenderer(carContext) { toggleRecording() }
+
+    init {
+        lifecycle.addObserver(this)
+    }
+
+    override fun onCreate(owner: LifecycleOwner) {
+        carContext.getCarService(AppManager::class.java).setSurfaceCallback(renderer)
+        // Schaltfläche aktualisieren, wenn die Aufnahme (auch vom Handy aus) startet/stoppt
+        lifecycleScope.launch {
+            LiveState.state.map { it.recording }.distinctUntilChanged().drop(1).collect { invalidate() }
+        }
+    }
+
+    override fun onDestroy(owner: LifecycleOwner) {
+        renderer.stop()
+    }
+
+    override fun onGetTemplate(): Template {
+        val recording = LiveState.state.value.recording
+        val toggle = Action.Builder()
+            .setTitle(if (recording) "Stopp" else "Start")
+            .setIcon(
+                CarIcon.Builder(
+                    IconCompat.createWithResource(carContext, if (recording) R.drawable.ic_car_stop else R.drawable.ic_car_play)
+                ).build()
+            )
+            .setOnClickListener { toggleRecording() }
+            .build()
+        return NavigationTemplate.Builder()
+            .setActionStrip(ActionStrip.Builder().addAction(toggle).build())
+            .build()
+    }
+
+    private fun toggleRecording() {
+        if (LiveState.state.value.recording) {
+            TrackingService.stop(carContext)
+            return
+        }
+        val granted = ContextCompat.checkSelfPermission(carContext, Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            startService()
+            return
+        }
+        try {
+            carContext.requestPermissions(
+                listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            ) { grantedList, _ ->
+                if (Manifest.permission.ACCESS_FINE_LOCATION in grantedList) startService()
+                else toast("Standortberechtigung fehlt – bitte am Handy erlauben")
+            }
+        } catch (e: Exception) {
+            toast("Bitte FoDrive einmal am Handy öffnen und den Standort erlauben")
+        }
+    }
+
+    private fun startService() {
+        try {
+            TrackingService.start(carContext)
+        } catch (e: Exception) {
+            toast("Start nicht möglich – bitte die Fahrt am Handy starten")
+        }
+    }
+
+    private fun toast(text: String) = CarToast.makeText(carContext, text, CarToast.LENGTH_LONG).show()
+}
