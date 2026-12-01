@@ -35,6 +35,7 @@ import de.fodrive.app.R
 import de.fodrive.app.data.Graph
 import de.fodrive.app.data.TrackPoint
 import de.fodrive.app.util.Fmt
+import de.fodrive.app.util.Lang
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -69,6 +70,10 @@ class TrackingService : Service(), LocationListener, SensorEventListener {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Lang.wrap(newBase))
+    }
+
     override fun onCreate() {
         super.onCreate()
         locationManager = getSystemService(LOCATION_SERVICE) as LocationManager
@@ -92,7 +97,7 @@ class TrackingService : Service(), LocationListener, SensorEventListener {
         }
         starting = true
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification("Warte auf GPS-Signal…"), type)
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(getString(R.string.notif_waiting_gps)), type)
 
         wakeLock = (getSystemService(POWER_SERVICE) as PowerManager)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FoDrive:tracking").apply { acquire(12 * 60 * 60 * 1000L) }
@@ -317,12 +322,12 @@ class TrackingService : Service(), LocationListener, SensorEventListener {
         )
         return NotificationCompat.Builder(this, FoDriveApp.CHANNEL_TRACKING)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Fahrt wird aufgezeichnet")
+            .setContentTitle(getString(R.string.notif_title))
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(open)
-            .addAction(0, "Fahrt beenden", stop)
+            .addAction(0, getString(R.string.btn_end_trip), stop)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }

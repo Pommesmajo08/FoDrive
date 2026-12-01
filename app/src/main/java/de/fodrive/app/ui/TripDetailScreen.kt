@@ -49,6 +49,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import de.fodrive.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -67,7 +69,6 @@ import de.fodrive.app.util.Fmt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,28 +97,28 @@ fun TripDetailScreen(tripId: Long, onBack: () -> Unit) {
         scope.launch {
             val file = withContext(Dispatchers.IO) { Exporter.writeFile(ctx, t, p, format) }
             runCatching { Exporter.share(ctx, file, format) }
-                .onFailure { Toast.makeText(ctx, "Export fehlgeschlagen", Toast.LENGTH_SHORT).show() }
+                .onFailure { Toast.makeText(ctx, ctx.getString(R.string.export_failed), Toast.LENGTH_SHORT).show() }
         }
     }
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
             windowInsets = WindowInsets(0, 0, 0, 0),
-            title = { Text((trip?.name ?: "Fahrtdetails").uppercase(), maxLines = 1, style = TitleStyle, fontSize = 22.sp) },
+            title = { Text((trip?.name ?: stringResource(R.string.trip_details)).uppercase(), maxLines = 1, style = TitleStyle, fontSize = 22.sp) },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             navigationIcon = {
-                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Zurück") }
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
             },
             actions = {
-                IconButton(onClick = { showRename = true }) { Icon(Icons.Filled.Edit, "Umbenennen") }
+                IconButton(onClick = { showRename = true }) { Icon(Icons.Filled.Edit, stringResource(R.string.cd_rename)) }
                 Box {
-                    IconButton(onClick = { showExport = true }) { Icon(Icons.Filled.Share, "Exportieren") }
+                    IconButton(onClick = { showExport = true }) { Icon(Icons.Filled.Share, stringResource(R.string.cd_export)) }
                     DropdownMenu(expanded = showExport, onDismissRequest = { showExport = false }) {
-                        DropdownMenuItem(text = { Text("Als GPX exportieren") }, onClick = { showExport = false; export(Exporter.Format.GPX) })
-                        DropdownMenuItem(text = { Text("Als CSV exportieren") }, onClick = { showExport = false; export(Exporter.Format.CSV) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.export_gpx)) }, onClick = { showExport = false; export(Exporter.Format.GPX) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.export_csv)) }, onClick = { showExport = false; export(Exporter.Format.CSV) })
                     }
                 }
-                IconButton(onClick = { showDelete = true }) { Icon(Icons.Filled.Delete, "Löschen") }
+                IconButton(onClick = { showDelete = true }) { Icon(Icons.Filled.Delete, stringResource(R.string.btn_delete)) }
             },
         )
 
@@ -134,22 +135,22 @@ fun TripDetailScreen(tripId: Long, onBack: () -> Unit) {
         var name by remember { mutableStateOf(trip?.name ?: "") }
         AlertDialog(
             onDismissRequest = { showRename = false },
-            title = { Text("Fahrt benennen") },
-            text = { OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true, placeholder = { Text("z. B. Arbeitsweg") }) },
+            title = { Text(stringResource(R.string.rename_title)) },
+            text = { OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true, placeholder = { Text(stringResource(R.string.rename_hint)) }) },
             confirmButton = {
                 TextButton(onClick = {
                     showRename = false
                     scope.launch(Dispatchers.IO) { dao.rename(tripId, name.trim().ifEmpty { null }) }
-                }) { Text("Speichern") }
+                }) { Text(stringResource(R.string.btn_save)) }
             },
-            dismissButton = { TextButton(onClick = { showRename = false }) { Text("Abbrechen") } },
+            dismissButton = { TextButton(onClick = { showRename = false }) { Text(stringResource(R.string.btn_cancel)) } },
         )
     }
     if (showDelete) {
         AlertDialog(
             onDismissRequest = { showDelete = false },
-            title = { Text("Fahrt löschen?") },
-            text = { Text("Die Fahrt und alle Messpunkte werden dauerhaft gelöscht.") },
+            title = { Text(stringResource(R.string.delete_title)) },
+            text = { Text(stringResource(R.string.delete_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDelete = false
@@ -157,16 +158,15 @@ fun TripDetailScreen(tripId: Long, onBack: () -> Unit) {
                         withContext(Dispatchers.IO) { dao.deleteTrip(tripId) }
                         deleted = true
                     }
-                }) { Text("Löschen", color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.btn_delete), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { showDelete = false }) { Text("Abbrechen") } },
+            dismissButton = { TextButton(onClick = { showDelete = false }) { Text(stringResource(R.string.btn_cancel)) } },
         )
     }
 }
 
 @Composable
 private fun TripContent(t: Trip, p: List<TrackPoint>, mph: Boolean, consumption: Double, price: Double) {
-    val de = Locale.GERMANY
     Column(
         Modifier
             .fillMaxSize()
@@ -178,13 +178,13 @@ private fun TripContent(t: Trip, p: List<TrackPoint>, mph: Boolean, consumption:
             Column(Modifier.weight(1f)) {
                 Text(Fmt.dateTime(t.startTime).uppercase(), style = MaterialTheme.typography.titleLarge, letterSpacing = 0.5.sp)
                 Text(
-                    "${Fmt.time(t.startTime)} – ${Fmt.time(t.endTime)} Uhr",
+                    stringResource(R.string.time_range, Fmt.time(t.startTime), Fmt.time(t.endTime)),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 ScoreBadge(t.score, 52)
-                Text("Fahrstil", style = MaterialTheme.typography.labelSmall, color = scoreColor(t.score))
+                Text(stringResource(R.string.label_score), style = MaterialTheme.typography.labelSmall, color = scoreColor(t.score))
             }
         }
 
@@ -195,76 +195,79 @@ private fun TripContent(t: Trip, p: List<TrackPoint>, mph: Boolean, consumption:
             }
         }
 
-        SectionCard("Übersicht") {
+        SectionCard(stringResource(R.string.section_overview)) {
             StatGrid(
                 listOf(
-                    "Distanz" to Fmt.distance(t.distanceM, mph),
-                    "Dauer" to Fmt.duration(t.durationMs),
-                    "Fahrzeit" to Fmt.duration(t.movingTimeMs),
-                    "Ø gesamt" to Fmt.speedWithUnit(t.avgSpeedMs, mph),
-                    "Ø in Bewegung" to Fmt.speedWithUnit(t.movingAvgSpeedMs, mph),
-                    "Max" to Fmt.speedWithUnit(t.maxSpeedMs, mph),
-                    "Standzeit" to Fmt.duration((t.durationMs - t.movingTimeMs).coerceAtLeast(0)),
-                    "Anstieg" to Fmt.meters(t.elevationGainM),
-                    "Höhe" to if (t.minAltM != null && t.maxAltM != null) "${t.minAltM.toInt()}–${t.maxAltM.toInt()} m" else "–",
+                    stringResource(R.string.label_distance) to Fmt.distance(t.distanceM, mph),
+                    stringResource(R.string.label_duration) to Fmt.duration(t.durationMs),
+                    stringResource(R.string.label_moving_time) to Fmt.duration(t.movingTimeMs),
+                    stringResource(R.string.label_avg_total) to Fmt.speedWithUnit(t.avgSpeedMs, mph),
+                    stringResource(R.string.label_avg_while_moving) to Fmt.speedWithUnit(t.movingAvgSpeedMs, mph),
+                    stringResource(R.string.label_max) to Fmt.speedWithUnit(t.maxSpeedMs, mph),
+                    stringResource(R.string.label_stopped_time) to Fmt.duration((t.durationMs - t.movingTimeMs).coerceAtLeast(0)),
+                    stringResource(R.string.label_climb) to Fmt.meters(t.elevationGainM),
+                    stringResource(R.string.label_altitude) to if (t.minAltM != null && t.maxAltM != null) "${t.minAltM.toInt()}–${t.maxAltM.toInt()} m" else "–",
                 )
             )
         }
 
         val liters = t.distanceM / 1000.0 * consumption / 100.0
-        SectionCard("Kosten (geschätzt)") {
+        SectionCard(stringResource(R.string.section_costs)) {
             StatGrid(
                 listOf(
-                    "Verbrauch" to String.format(de, "%.1f l", liters),
-                    "Spritkosten" to Fmt.money(liters * price),
-                    "pro km" to Fmt.money(if (t.distanceM > 0) liters * price / (t.distanceM / 1000) else 0.0),
+                    stringResource(R.string.label_fuel_used) to Fmt.liters(liters),
+                    stringResource(R.string.label_fuel_cost) to Fmt.money(liters * price),
+                    stringResource(R.string.label_per_km) to Fmt.money(if (t.distanceM > 0) liters * price / (t.distanceM / 1000) else 0.0),
                 )
             )
         }
 
         if (p.size >= 2) {
             val xs = remember(p) { p.map { (it.time - t.startTime) / 60000f } }
-            SectionCard("Geschwindigkeit (${Fmt.speedUnit(mph)})") {
+            SectionCard(stringResource(R.string.section_speed, Fmt.speedUnit(mph))) {
                 val ys = remember(p, mph) { p.map { Fmt.speedValue(it.speedMs, mph).toFloat() } }
-                LineChart(xs, ys, Accent, Modifier.fillMaxWidth().height(180.dp), zeroBased = true, xFormat = { String.format(de, "%.0f min", it) })
+                LineChart(xs, ys, Accent, Modifier.fillMaxWidth().height(180.dp), zeroBased = true, xFormat = { Fmt.minutes(it) })
             }
             val alts = remember(p) { p.filter { it.alt != null } }
             if (alts.size >= 2) {
-                SectionCard("Höhenprofil (m)") {
+                SectionCard(stringResource(R.string.section_elevation)) {
                     LineChart(
                         alts.map { (it.time - t.startTime) / 60000f }, alts.map { it.alt!!.toFloat() },
                         Ember, Modifier.fillMaxWidth().height(150.dp),
-                        xFormat = { String.format(de, "%.0f min", it) },
+                        xFormat = { Fmt.minutes(it) },
                     )
                 }
             }
-            SectionCard("G-Kräfte") {
+            SectionCard(stringResource(R.string.section_gforces)) {
                 GGDiagram(p.map { it.gLong }, p.map { it.gLat }, Modifier.fillMaxWidth().aspectRatio(1f))
+                val lAccel = stringResource(R.string.label_max_accel)
+                val lBrake = stringResource(R.string.label_max_brake)
+                val lLat = stringResource(R.string.label_max_lat)
                 StatGrid(
                     listOf(
-                        "Max Beschl." to Fmt.g(t.maxAccelG),
-                        "Max Bremsen" to Fmt.g(t.maxBrakeG),
-                        "Max Quer" to Fmt.g(t.maxLatG),
+                        lAccel to Fmt.g(t.maxAccelG),
+                        lBrake to Fmt.g(t.maxBrakeG),
+                        lLat to Fmt.g(t.maxLatG),
                     ),
-                    colors = mapOf("Max Beschl." to AccelColor, "Max Bremsen" to BrakeColor, "Max Quer" to LatColor),
+                    colors = mapOf(lAccel to AccelColor, lBrake to BrakeColor, lLat to LatColor),
                 )
                 LineChart(
                     xs, remember(p) { p.map { it.gLong.toFloat() } }, AccelColor, Modifier.fillMaxWidth().height(120.dp),
-                    yFormat = { String.format(de, "%.2f", it) }, xFormat = { String.format(de, "%.0f min", it) },
+                    yFormat = { Fmt.num(it.toDouble(), 2) }, xFormat = { Fmt.minutes(it) },
                 )
-                Text("Längsbeschleunigung über die Zeit", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.chart_long_accel), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
-        SectionCard("Performance & Fahrstil") {
+        SectionCard(stringResource(R.string.section_perf_style)) {
             StatGrid(
                 listOf(
-                    "0–50 km/h" to Fmt.seconds(t.best0to50Ms),
-                    "0–100 km/h" to Fmt.seconds(t.best0to100Ms),
-                    "Zu schnell" to Fmt.duration(t.speedingMs),
-                    "Starkes Beschl." to "${t.harshAccel}",
-                    "Starkes Bremsen" to "${t.harshBrake}",
-                    "Scharfe Kurven" to "${t.harshCorner}",
+                    stringResource(R.string.label_0_50) to Fmt.seconds(t.best0to50Ms),
+                    stringResource(R.string.label_0_100) to Fmt.seconds(t.best0to100Ms),
+                    stringResource(R.string.label_speeding) to Fmt.duration(t.speedingMs),
+                    stringResource(R.string.label_harsh_accel) to "${t.harshAccel}",
+                    stringResource(R.string.label_harsh_brake) to "${t.harshBrake}",
+                    stringResource(R.string.label_harsh_corner) to "${t.harshCorner}",
                 )
             )
         }

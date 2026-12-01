@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="tab_live">Trajet</string>
+    <string name="tab_history">Historique</string>
+    <string name="tab_stats">Stats</string>
+    <string name="tab_settings">Réglages</string>
+
+    <!-- Libellés -->
+    <string name="label_distance">Distance</string>
+    <string name="label_duration">Durée</string>
+    <string name="label_moving_time">Temps de conduite</string>
+    <string name="label_avg">Moy.</string>
+    <string name="label_avg_moving">Moy. en mouvement</string>
+    <string name="label_avg_total">Moy. globale</string>
+    <string name="label_avg_while_moving">Moy. en mouvement</string>
+    <string name="label_max">Max</string>
+    <string name="label_score">Style de conduite</string>
+    <string name="label_altitude">Altitude</string>
+    <string name="label_climb">Dénivelé +</string>
+    <string name="label_heading">Direction</string>
+    <string name="label_total">Total</string>
+    <string name="label_trips">Trajets</string>
+    <string name="label_top_speed">Vitesse max</string>
+    <string name="label_max_accel">Accél. max</string>
+    <string name="label_max_brake">Freinage max</string>
+    <string name="label_max_lat">Latéral max</string>
+    <string name="label_harsh_accel">Accél. brusques</string>
+    <string name="label_harsh_brake">Freinages brusques</string>
+    <string name="label_harsh_corner">Virages serrés</string>
+    <string name="label_speeding">Excès de vitesse</string>
+    <string name="label_stopped_time">Temps à l\'arrêt</string>
+
+    <!-- Sections -->
+    <string name="section_drive_data">Données de conduite</string>
+    <string name="section_gforces">Forces G</string>
+    <string name="section_performance">Performance</string>
+    <string name="section_overview">Aperçu</string>
+    <string name="section_costs">Coûts (estimés)</string>
+    <string name="section_speed">Vitesse (%1$s)</string>
+    <string name="section_elevation">Profil d\'altitude (m)</string>
+    <string name="section_perf_style">Performance &amp; style de conduite</string>
+    <string name="section_total">Global</string>
+    <string name="section_last_14_days">Distance des 14 derniers jours (%1$s)</string>
+    <string name="section_records">Records</string>
+
+    <!-- Live -->
+    <string name="g_long">Longit.</string>
+    <string name="g_lat">Latéral</string>
+    <string name="g_total">Total</string>
+    <string name="g_calibrating">Le capteur se calibre sur le sens de la marche – roulez normalement. En attendant, les valeurs GPS sont affichées.</string>
+    <string name="btn_end_trip">Terminer le trajet</string>
+    <string name="idle_title">C\'est parti !</string>
+    <string name="idle_tip">Astuce : fixez bien le téléphone dans son support – les forces G seront plus précises.</string>
+    <string name="idle_no_permission">Sans autorisation de localisation, aucun trajet ne peut être enregistré. Veuillez l\'autoriser dans les paramètres Android.</string>
+    <string name="btn_view_last_trip">Voir le dernier trajet</string>
+
+    <!-- Historique -->
+    <string name="history_empty">Aucun trajet pour l\'instant.\nLancez votre premier enregistrement dans l\'onglet « Trajet ».</string>
+    <plurals name="trips_count">
+        <item quantity="one">%1$d trajet</item>
+        <item quantity="many">%1$d trajets</item>
+        <item quantity="other">%1$d trajets</item>
+    </plurals>
+
+    <!-- Détail du trajet -->
+    <string name="trip_details">Détails du trajet</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_rename">Renommer</string>
+    <string name="cd_export">Exporter</string>
+    <string name="export_gpx">Exporter en GPX</string>
+    <string name="export_csv">Exporter en CSV</string>
+    <string name="export_failed">Échec de l\'export</string>
+    <string name="export_chooser">Exporter le trajet</string>
+    <string name="btn_delete">Supprimer</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="rename_title">Nommer le trajet</string>
+    <string name="rename_hint">p. ex. Trajet domicile-travail</string>
+    <string name="delete_title">Supprimer le trajet ?</string>
+    <string name="delete_text">Le trajet et tous ses points de mesure seront définitivement supprimés.</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="label_fuel_used">Consommation</string>
+    <string name="label_fuel_cost">Coût carburant</string>
+    <string name="label_per_km">par km</string>
+    <string name="chart_long_accel">Accélération longitudinale dans le temps</string>
+    <string name="chart_accel">Accél.</string>
+    <string name="chart_brake">Freinage</string>
+    <string name="map_start">Départ</string>
+    <string name="map_finish">Arrivée</string>
+    <string name="trip_default_name">Trajet %1$s</string>
+    <string name="trip_interrupted">Trajet (interrompu)</string>
+
+    <!-- Statistiques -->
+    <string name="label_time">Temps</string>
+    <string name="label_avg_speed">Vitesse moy.</string>
+    <string name="label_avg_score">Style moy.</string>
+    <string name="label_fuel_approx">Carburant ~</string>
+    <string name="label_longest_trip">Trajet le plus long</string>
+    <string name="label_elevation_total">Dénivelé</string>
+    <string name="label_events">Événements</string>
+
+    <!-- Réglages -->
+    <string name="settings_section_language">Langue</string>
+    <string name="language_system">Langue du système</string>
+    <string name="settings_section_display">Affichage</string>
+    <string name="settings_mph">Utiliser miles / mph</string>
+    <string name="settings_mph_sub">Au lieu de km et km/h</string>
+    <string name="settings_screen_on">Garder l\'écran allumé</string>
+    <string name="settings_screen_on_sub">Pendant l\'enregistrement</string>
+    <string name="settings_section_speed">Alerte de vitesse</string>
+    <string name="settings_speed_limit">Limite de vitesse (km/h, 0 = désactivé)</string>
+    <string name="settings_alert">Signal sonore</string>
+    <string name="settings_alert_sub">Bip en cas de dépassement de la limite</string>
+    <string name="settings_speed_note">Les modifications s\'appliquent au prochain trajet. Le temps passé au-dessus de la limite est pris en compte dans le score de conduite.</string>
+    <string name="settings_section_vehicle">Véhicule &amp; coûts</string>
+    <string name="settings_consumption">Consommation (l/100 km)</string>
+    <string name="settings_fuel_price">Prix du carburant (€/l)</string>
+    <string name="settings_section_howto">Comment ça marche</string>
+    <string name="settings_howto">• Forces G : le téléphone détecte son orientation grâce à la gravité. Le sens de la marche est appris automatiquement lors des premières accélérations et des premiers freinages – peu importe le support, il doit simplement être bien fixé.\n• 0–50 / 0–100 : mesuré automatiquement lorsque vous accélérez franchement depuis l\'arrêt.\n• Style de conduite : commence à 100 points ; les freinages, accélérations et virages brusques ainsi que le temps au-dessus de la limite retirent des points (par rapport à la distance parcourue).\n• L\'enregistrement continue écran éteint. En cas d\'économie d\'énergie agressive, désactivez l\'optimisation de batterie pour FoDrive.</string>
+
+    <!-- Notification -->
+    <string name="channel_tracking">Enregistrement de trajet</string>
+    <string name="channel_tracking_desc">Indique qu\'un trajet est en cours d\'enregistrement</string>
+    <string name="notif_title">Trajet en cours d\'enregistrement</string>
+    <string name="notif_waiting_gps">En attente du signal GPS…</string>
+
+    <!-- Android Auto -->
+    <string name="car_ready">Prêt</string>
+    <string name="car_hint">Appuyez sur START pour\nenregistrer un trajet.</string>
+    <string name="car_start">Démarrer</string>
+    <string name="car_stop">Arrêter</string>
+    <string name="car_no_permission">Autorisation de localisation manquante – veuillez l\'accorder sur le téléphone</string>
+    <string name="car_open_phone">Ouvrez FoDrive une fois sur le téléphone et autorisez la localisation</string>
+    <string name="car_start_failed">Démarrage impossible – lancez le trajet sur le téléphone</string>
+
+    <string-array name="compass_dirs">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item>
+        <item>S</item><item>SO</item><item>O</item><item>NO</item>
+    </string-array>
+</resources>

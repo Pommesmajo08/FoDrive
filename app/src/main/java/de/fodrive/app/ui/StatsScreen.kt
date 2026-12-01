@@ -19,6 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.fodrive.app.data.Graph
+import androidx.compose.ui.res.stringResource
+import de.fodrive.app.R
 import de.fodrive.app.ui.theme.AccelColor
 import de.fodrive.app.ui.theme.Accent
 import de.fodrive.app.ui.theme.BrakeColor
@@ -26,7 +28,6 @@ import de.fodrive.app.ui.theme.LatColor
 import de.fodrive.app.ui.theme.scoreColor
 import de.fodrive.app.util.Fmt
 import java.util.Calendar
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -35,7 +36,6 @@ fun StatsScreen() {
     val trips by tripsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
     val settings by Graph.settings.flow.collectAsStateWithLifecycle()
     val mph = settings.useMph
-    val de = Locale.GERMANY
 
     Column(
         Modifier
@@ -44,7 +44,7 @@ fun StatsScreen() {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ScreenTitle("Statistik")
+        ScreenTitle(stringResource(R.string.tab_stats))
 
         val dist = trips.sumOf { it.distanceM }
         val dur = trips.sumOf { it.durationMs }
@@ -52,17 +52,18 @@ fun StatsScreen() {
         val avgScore = if (trips.isNotEmpty()) trips.map { it.score }.average().roundToInt() else 0
         val liters = dist / 1000 * settings.consumptionL100 / 100
 
-        SectionCard("Gesamt") {
+        SectionCard(stringResource(R.string.section_total)) {
+            val lAvgScore = stringResource(R.string.label_avg_score)
             StatGrid(
                 listOf(
-                    "Fahrten" to "${trips.size}",
-                    "Distanz" to Fmt.distance(dist, mph),
-                    "Zeit" to Fmt.durationLong(dur),
-                    "Ø Geschw." to Fmt.speedWithUnit(if (moving > 0) dist / (moving / 1000.0) else 0.0, mph),
-                    "Ø Fahrstil" to if (trips.isEmpty()) "–" else "$avgScore/100",
-                    "Sprit ~" to Fmt.money(liters * settings.fuelPrice),
+                    stringResource(R.string.label_trips) to "${trips.size}",
+                    stringResource(R.string.label_distance) to Fmt.distance(dist, mph),
+                    stringResource(R.string.label_time) to Fmt.durationLong(dur),
+                    stringResource(R.string.label_avg_speed) to Fmt.speedWithUnit(if (moving > 0) dist / (moving / 1000.0) else 0.0, mph),
+                    lAvgScore to if (trips.isEmpty()) "–" else "$avgScore/100",
+                    stringResource(R.string.label_fuel_approx) to Fmt.money(liters * settings.fuelPrice),
                 ),
-                colors = if (trips.isEmpty()) emptyMap() else mapOf("Ø Fahrstil" to scoreColor(avgScore)),
+                colors = if (trips.isEmpty()) emptyMap() else mapOf(lAvgScore to scoreColor(avgScore)),
             )
         }
 
@@ -78,7 +79,7 @@ fun StatsScreen() {
                 start to trips.filter { t -> t.startTime in start until end }.sumOf { t -> t.distanceM }
             }
         }
-        SectionCard("Distanz der letzten 14 Tage (${if (mph) "mi" else "km"})") {
+        SectionCard(stringResource(R.string.section_last_14_days, if (mph) "mi" else "km")) {
             BarChart(
                 values = days.map { (it.second / if (mph) 1609.344 else 1000.0).toFloat() },
                 labels = days.map { Fmt.dayShort(it.first) },
@@ -90,20 +91,23 @@ fun StatsScreen() {
         val best100 = trips.mapNotNull { it.best0to100Ms }.minOrNull()
         val best50 = trips.mapNotNull { it.best0to50Ms }.minOrNull()
         val longest = trips.maxByOrNull { it.distanceM }
-        SectionCard("Rekorde") {
+        SectionCard(stringResource(R.string.section_records)) {
+            val lAccel = stringResource(R.string.label_max_accel)
+            val lBrake = stringResource(R.string.label_max_brake)
+            val lLat = stringResource(R.string.label_max_lat)
             StatGrid(
                 listOf(
-                    "Top-Speed" to Fmt.speedWithUnit(trips.maxOfOrNull { it.maxSpeedMs } ?: 0.0, mph),
-                    "0–50 km/h" to Fmt.seconds(best50),
-                    "0–100 km/h" to Fmt.seconds(best100),
-                    "Max Beschl." to Fmt.g(trips.maxOfOrNull { it.maxAccelG } ?: 0.0),
-                    "Max Bremsen" to Fmt.g(trips.maxOfOrNull { it.maxBrakeG } ?: 0.0),
-                    "Max Quer" to Fmt.g(trips.maxOfOrNull { it.maxLatG } ?: 0.0),
-                    "Längste Fahrt" to (longest?.let { Fmt.distance(it.distanceM, mph) } ?: "–"),
-                    "Höhenmeter" to String.format(de, "%.0f m", trips.sumOf { it.elevationGainM }),
-                    "Ereignisse" to "${trips.sumOf { it.harshTotal }}",
+                    stringResource(R.string.label_top_speed) to Fmt.speedWithUnit(trips.maxOfOrNull { it.maxSpeedMs } ?: 0.0, mph),
+                    stringResource(R.string.label_0_50) to Fmt.seconds(best50),
+                    stringResource(R.string.label_0_100) to Fmt.seconds(best100),
+                    lAccel to Fmt.g(trips.maxOfOrNull { it.maxAccelG } ?: 0.0),
+                    lBrake to Fmt.g(trips.maxOfOrNull { it.maxBrakeG } ?: 0.0),
+                    lLat to Fmt.g(trips.maxOfOrNull { it.maxLatG } ?: 0.0),
+                    stringResource(R.string.label_longest_trip) to (longest?.let { Fmt.distance(it.distanceM, mph) } ?: "–"),
+                    stringResource(R.string.label_elevation_total) to Fmt.meters(trips.sumOf { it.elevationGainM }),
+                    stringResource(R.string.label_events) to "${trips.sumOf { it.harshTotal }}",
                 ),
-                colors = mapOf("Max Beschl." to AccelColor, "Max Bremsen" to BrakeColor, "Max Quer" to LatColor),
+                colors = mapOf(lAccel to AccelColor, lBrake to BrakeColor, lLat to LatColor),
             )
         }
         Spacer(Modifier.height(8.dp))

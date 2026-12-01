@@ -1,5 +1,7 @@
 package de.fodrive.app.ui
 
+import de.fodrive.app.util.Fmt
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -20,7 +22,6 @@ import de.fodrive.app.ui.theme.Ember
 import de.fodrive.app.ui.theme.RacingFont
 import de.fodrive.app.ui.theme.Red
 import de.fodrive.app.ui.theme.Surface2
-import java.util.Locale
 import kotlin.math.hypot
 
 /**
@@ -57,7 +58,7 @@ fun GMeter(
         drawLine(axis, Offset(c.x - r, c.y), Offset(c.x + r, c.y), 1f)
         drawLine(axis, Offset(c.x, c.y - r), Offset(c.x, c.y + r), 1f)
         listOf(0.5f, 1.0f).forEach { g ->
-            val t = tm.measure(String.format(Locale.GERMANY, "%.1f", g * scale), style)
+            val t = tm.measure(String.format(Fmt.locale, "%.1f", g * scale), style)
             drawText(t, topLeft = Offset(c.x + 4f, c.y - r * g + 2f))
         }
 

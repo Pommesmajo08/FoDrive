@@ -1,6 +1,7 @@
 package de.fodrive.app.data
 
 import android.content.Context
+import de.fodrive.app.util.Lang
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,6 +14,8 @@ data class AppSettings(
     val keepScreenOn: Boolean = true,
     val consumptionL100: Double = 7.0,
     val fuelPrice: Double = 1.75,
+    /** "" = Systemsprache, sonst Sprachcode (de, en, fr, …) */
+    val language: String = "",
 )
 
 class SettingsRepo(context: Context) {
@@ -28,7 +31,8 @@ class SettingsRepo(context: Context) {
         keepScreenOn = prefs.getBoolean("keepScreenOn", true),
         consumptionL100 = prefs.getString("consumption", null)?.toDoubleOrNull() ?: 7.0,
         fuelPrice = prefs.getString("fuelPrice", null)?.toDoubleOrNull() ?: 1.75,
-    )
+        language = prefs.getString("language", null) ?: "",
+    ).also { Lang.code = it.language }
 
     fun update(block: (AppSettings) -> AppSettings) {
         val s = block(current)
@@ -39,7 +43,9 @@ class SettingsRepo(context: Context) {
             .putBoolean("keepScreenOn", s.keepScreenOn)
             .putString("consumption", s.consumptionL100.toString())
             .putString("fuelPrice", s.fuelPrice.toString())
+            .putString("language", s.language)
             .apply()
+        Lang.code = s.language
         _flow.value = s
     }
 }

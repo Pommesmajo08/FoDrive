@@ -66,6 +66,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import de.fodrive.app.R
 import de.fodrive.app.data.Graph
 import de.fodrive.app.tracking.LiveSnapshot
 import de.fodrive.app.tracking.LiveState
@@ -156,27 +159,28 @@ fun LiveScreen(onOpenTrip: (Long) -> Unit) {
 
         // Schnellübersicht
         Row(Modifier.fillMaxWidth().racingCard().padding(vertical = 14.dp)) {
-            QuickValue("Distanz", Fmt.distance(live.distanceM, mph), Modifier.weight(1f))
+            QuickValue(stringResource(R.string.label_distance), Fmt.distance(live.distanceM, mph), Modifier.weight(1f))
             Divider()
-            QuickValue("Ø", Fmt.speedWithUnit(live.avgSpeedMs, mph), Modifier.weight(1f))
+            QuickValue(stringResource(R.string.label_avg), Fmt.speedWithUnit(live.avgSpeedMs, mph), Modifier.weight(1f))
             Divider()
-            QuickValue("Fahrstil", "${live.score}", Modifier.weight(1f), scoreColor(live.score))
+            QuickValue(stringResource(R.string.label_score), "${live.score}", Modifier.weight(1f), scoreColor(live.score))
         }
 
-        SectionCard("Fahrdaten") {
+        val compassDirs = stringArrayResource(R.array.compass_dirs)
+        SectionCard(stringResource(R.string.section_drive_data)) {
             StatGrid(
                 listOf(
-                    "Dauer" to Fmt.duration(live.elapsedMs),
-                    "Fahrzeit" to Fmt.duration(live.movingTimeMs),
-                    "Ø Bewegung" to Fmt.speedWithUnit(live.movingAvgSpeedMs, mph),
-                    "Höhe" to Fmt.meters(live.altitude),
-                    "Anstieg" to Fmt.meters(live.elevationGain),
-                    "Richtung" to Geo.compass(live.bearing),
+                    stringResource(R.string.label_duration) to Fmt.duration(live.elapsedMs),
+                    stringResource(R.string.label_moving_time) to Fmt.duration(live.movingTimeMs),
+                    stringResource(R.string.label_avg_moving) to Fmt.speedWithUnit(live.movingAvgSpeedMs, mph),
+                    stringResource(R.string.label_altitude) to Fmt.meters(live.altitude),
+                    stringResource(R.string.label_climb) to Fmt.meters(live.elevationGain),
+                    stringResource(R.string.label_heading) to Geo.compass(live.bearing, compassDirs),
                 )
             )
         }
 
-        SectionCard("G-Kräfte") {
+        SectionCard(stringResource(R.string.section_gforces)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 GMeter(
                     gLong = live.gLong, gLat = live.gLat, trail = live.gTrail,
@@ -184,14 +188,14 @@ fun LiveScreen(onOpenTrip: (Long) -> Unit) {
                     modifier = Modifier.weight(1.15f).aspectRatio(1f),
                 )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    GValue("Längs", live.gLong, if (live.gLong >= 0) AccelColor else BrakeColor)
-                    GValue("Quer", live.gLat, LatColor)
-                    GValue("Gesamt", kotlin.math.hypot(live.gLong, live.gLat), MaterialTheme.colorScheme.onSurface)
+                    GValue(stringResource(R.string.g_long), live.gLong, if (live.gLong >= 0) AccelColor else BrakeColor)
+                    GValue(stringResource(R.string.g_lat), live.gLat, LatColor)
+                    GValue(stringResource(R.string.g_total), kotlin.math.hypot(live.gLong, live.gLat), MaterialTheme.colorScheme.onSurface)
                 }
             }
             if (!live.gCalibrated) {
                 Text(
-                    "Sensor kalibriert sich auf die Fahrtrichtung – einfach normal fahren. Bis dahin werden GPS-Werte angezeigt.",
+                    stringResource(R.string.g_calibrating),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 LinearProgressIndicator(
@@ -200,17 +204,20 @@ fun LiveScreen(onOpenTrip: (Long) -> Unit) {
                     color = Red, trackColor = Color(0xFF24242D),
                 )
             }
+            val lAccel = stringResource(R.string.label_max_accel)
+            val lBrake = stringResource(R.string.label_max_brake)
+            val lLat = stringResource(R.string.label_max_lat)
             StatGrid(
                 listOf(
-                    "Max Beschl." to Fmt.g(live.maxAccelG),
-                    "Max Bremsen" to Fmt.g(live.maxBrakeG),
-                    "Max Quer" to Fmt.g(live.maxLatG),
+                    lAccel to Fmt.g(live.maxAccelG),
+                    lBrake to Fmt.g(live.maxBrakeG),
+                    lLat to Fmt.g(live.maxLatG),
                 ),
-                colors = mapOf("Max Beschl." to AccelColor, "Max Bremsen" to BrakeColor, "Max Quer" to LatColor),
+                colors = mapOf(lAccel to AccelColor, lBrake to BrakeColor, lLat to LatColor),
             )
         }
 
-        SectionCard("Performance") {
+        SectionCard(stringResource(R.string.section_performance)) {
             val running = live.runningLaunchMs
             if (running != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -218,20 +225,21 @@ fun LiveScreen(onOpenTrip: (Long) -> Unit) {
                     Text(Fmt.seconds(running), fontFamily = RacingFont, fontStyle = FontStyle.Italic, fontSize = 34.sp, color = Red)
                 }
             }
+            val lScore = stringResource(R.string.label_score)
             StatGrid(
                 listOf(
-                    "0–50 km/h" to Fmt.seconds(live.best50),
-                    "0–100 km/h" to Fmt.seconds(live.best100),
-                    "Starkes Beschl." to "${live.harshAccel}",
-                    "Starkes Bremsen" to "${live.harshBrake}",
-                    "Scharfe Kurven" to "${live.harshCorner}",
-                    "Fahrstil" to "${live.score}/100",
+                    stringResource(R.string.label_0_50) to Fmt.seconds(live.best50),
+                    stringResource(R.string.label_0_100) to Fmt.seconds(live.best100),
+                    stringResource(R.string.label_harsh_accel) to "${live.harshAccel}",
+                    stringResource(R.string.label_harsh_brake) to "${live.harshBrake}",
+                    stringResource(R.string.label_harsh_corner) to "${live.harshCorner}",
+                    lScore to "${live.score}/100",
                 ),
-                colors = mapOf("Fahrstil" to scoreColor(live.score)),
+                colors = mapOf(lScore to scoreColor(live.score)),
             )
         }
 
-        RedButton("Fahrt beenden", Icons.Filled.Stop, onClick = { TrackingService.stop(ctx) })
+        RedButton(stringResource(R.string.btn_end_trip), Icons.Filled.Stop, onClick = { TrackingService.stop(ctx) })
         Spacer(Modifier.height(8.dp))
     }
 }
@@ -317,7 +325,7 @@ private fun IdleView(onStart: () -> Unit, permissionDenied: Boolean, lastTrip: L
     Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text("READY TO DRIVE", fontFamily = RacingFont, color = Red, letterSpacing = 4.sp, fontSize = 13.sp)
         Text(
-            "Zeit für eine Fahrt", fontFamily = RacingFont, fontStyle = FontStyle.Italic, fontSize = 30.sp,
+            stringResource(R.string.idle_title), fontFamily = RacingFont, fontStyle = FontStyle.Italic, fontSize = 30.sp,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(Modifier.height(20.dp))
@@ -325,21 +333,21 @@ private fun IdleView(onStart: () -> Unit, permissionDenied: Boolean, lastTrip: L
         Spacer(Modifier.height(20.dp))
 
         Row(Modifier.fillMaxWidth().racingCard().padding(vertical = 14.dp)) {
-            QuickValue("Fahrten", "${trips.size}", Modifier.weight(1f))
+            QuickValue(stringResource(R.string.label_trips), "${trips.size}", Modifier.weight(1f))
             Divider()
-            QuickValue("Gesamt", Fmt.distance(trips.sumOf { it.distanceM }, mph), Modifier.weight(1f))
+            QuickValue(stringResource(R.string.label_total), Fmt.distance(trips.sumOf { it.distanceM }, mph), Modifier.weight(1f))
             Divider()
-            QuickValue("Top-Speed", Fmt.speed(trips.maxOfOrNull { it.maxSpeedMs } ?: 0.0, mph), Modifier.weight(1f), Ember)
+            QuickValue(stringResource(R.string.label_top_speed), Fmt.speed(trips.maxOfOrNull { it.maxSpeedMs } ?: 0.0, mph), Modifier.weight(1f), Ember)
         }
         Spacer(Modifier.height(14.dp))
         Text(
-            "Tipp: Handy fest in der Halterung befestigen – dann werden die G-Kräfte am genauesten.",
+            stringResource(R.string.idle_tip),
             textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (permissionDenied) {
             Spacer(Modifier.height(12.dp))
             Text(
-                "Ohne Standortberechtigung kann keine Fahrt aufgezeichnet werden. Bitte in den Android-Einstellungen erlauben.",
+                stringResource(R.string.idle_no_permission),
                 color = Red, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -351,7 +359,7 @@ private fun IdleView(onStart: () -> Unit, permissionDenied: Boolean, lastTrip: L
                 shape = RoundedCornerShape(16.dp),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Red.copy(alpha = 0.6f)),
             ) {
-                Text("LETZTE FAHRT ANSEHEN", fontFamily = RacingFont, letterSpacing = 1.5.sp, color = MaterialTheme.colorScheme.onSurface)
+                Text(stringResource(R.string.btn_view_last_trip).uppercase(), fontFamily = RacingFont, letterSpacing = 1.5.sp, color = MaterialTheme.colorScheme.onSurface)
             }
         }
     }

@@ -1,0 +1,1 @@
+First Play Store release: live speedometer, G-meter, 0–100 timing, driving score, map, stats. Now in 5 languages.

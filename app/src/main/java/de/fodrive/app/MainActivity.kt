@@ -1,6 +1,15 @@
 package de.fodrive.app
 
+import android.content.Context
 import android.os.Bundle
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.lifecycleScope
+import de.fodrive.app.data.Graph
+import de.fodrive.app.util.Lang
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -42,6 +51,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import de.fodrive.app.ui.FitText
 import de.fodrive.app.ui.HistoryScreen
 import de.fodrive.app.ui.LiveScreen
 import de.fodrive.app.ui.SettingsScreen
@@ -50,8 +60,22 @@ import de.fodrive.app.ui.TripDetailScreen
 import de.fodrive.app.ui.theme.FoDriveTheme
 
 class MainActivity : ComponentActivity() {
+    /** Sprache, mit der diese Activity aufgebaut wurde */
+    private var builtWithLanguage: String? = null
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Lang.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        builtWithLanguage = Lang.code
+        // Sprachwechsel in den Einstellungen → Activity mit neuer Sprache neu aufbauen
+        lifecycleScope.launch {
+            Graph.settings.flow.map { it.language }.distinctUntilChanged().collect {
+                if (it != builtWithLanguage) recreate()
+            }
+        }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
@@ -60,13 +84,13 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector)
+private data class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab("live", "Fahrt", Icons.Filled.Speed),
-    Tab("history", "Verlauf", Icons.Filled.History),
-    Tab("stats", "Statistik", Icons.Filled.BarChart),
-    Tab("settings", "Einstellungen", Icons.Filled.Settings),
+    Tab("live", R.string.tab_live, Icons.Filled.Speed),
+    Tab("history", R.string.tab_history, Icons.Filled.History),
+    Tab("stats", R.string.tab_stats, Icons.Filled.BarChart),
+    Tab("settings", R.string.tab_settings, Icons.Filled.Settings),
 )
 
 @Composable
@@ -96,7 +120,7 @@ private fun AppNav() {
                                 }
                             },
                             icon = { Icon(tab.icon, null) },
-                            label = { Text(tab.label.uppercase(), fontFamily = RacingFont, fontSize = 11.sp, letterSpacing = 0.8.sp, maxLines = 1) },
+                            label = { FitText(stringResource(tab.label).uppercase(), maxSize = 11f) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Color.White,
                                 selectedTextColor = Red,
@@ -123,3 +147,4 @@ private fun AppNav() {
         }
     }
 }
+

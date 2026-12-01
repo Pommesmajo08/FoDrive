@@ -26,7 +26,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import de.fodrive.app.R
 import de.fodrive.app.data.Graph
+import de.fodrive.app.ui.theme.RacingFont
+import de.fodrive.app.ui.theme.Red
+import de.fodrive.app.ui.theme.RedDeep
+import de.fodrive.app.ui.theme.Surface2
+import de.fodrive.app.util.Fmt
+import de.fodrive.app.util.Lang
 
 @Composable
 fun SettingsScreen() {
@@ -40,46 +59,87 @@ fun SettingsScreen() {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ScreenTitle("Einstellungen")
+        ScreenTitle(stringResource(R.string.tab_settings))
 
-        SectionCard("Anzeige") {
-            SwitchRow("Meilen / mph verwenden", "Statt km und km/h", s.useMph) { v -> repo.update { it.copy(useMph = v) } }
-            SwitchRow("Bildschirm anlassen", "Während einer Aufzeichnung", s.keepScreenOn) { v -> repo.update { it.copy(keepScreenOn = v) } }
+        SectionCard(stringResource(R.string.settings_section_language)) {
+            LanguagePicker(selected = s.language) { code -> repo.update { it.copy(language = code) } }
         }
 
-        SectionCard("Tempo-Warnung") {
-            NumberField("Geschwindigkeitslimit (km/h, 0 = aus)", s.speedLimitKmh.toString()) { txt ->
+        SectionCard(stringResource(R.string.settings_section_display)) {
+            SwitchRow(stringResource(R.string.settings_mph), stringResource(R.string.settings_mph_sub), s.useMph) { v -> repo.update { it.copy(useMph = v) } }
+            SwitchRow(stringResource(R.string.settings_screen_on), stringResource(R.string.settings_screen_on_sub), s.keepScreenOn) { v -> repo.update { it.copy(keepScreenOn = v) } }
+        }
+
+        SectionCard(stringResource(R.string.settings_section_speed)) {
+            NumberField(stringResource(R.string.settings_speed_limit), s.speedLimitKmh.toString()) { txt ->
                 txt.toIntOrNull()?.let { v -> repo.update { it.copy(speedLimitKmh = v.coerceIn(0, 400)) } }
             }
-            SwitchRow("Warnton", "Piept, wenn das Limit überschritten wird", s.alertSound) { v -> repo.update { it.copy(alertSound = v) } }
+            SwitchRow(stringResource(R.string.settings_alert), stringResource(R.string.settings_alert_sub), s.alertSound) { v -> repo.update { it.copy(alertSound = v) } }
             Text(
-                "Änderungen gelten ab der nächsten Fahrt. Zeit über dem Limit fließt in die Fahrstil-Bewertung ein.",
+                stringResource(R.string.settings_speed_note),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 
-        SectionCard("Fahrzeug & Kosten") {
-            NumberField("Verbrauch (l/100 km)", s.consumptionL100.toString().replace('.', ',')) { txt ->
+        SectionCard(stringResource(R.string.settings_section_vehicle)) {
+            NumberField(stringResource(R.string.settings_consumption), Fmt.decimalInput(s.consumptionL100)) { txt ->
                 txt.replace(',', '.').toDoubleOrNull()?.let { v -> repo.update { it.copy(consumptionL100 = v.coerceIn(0.0, 50.0)) } }
             }
-            NumberField("Spritpreis (€/l)", s.fuelPrice.toString().replace('.', ',')) { txt ->
+            NumberField(stringResource(R.string.settings_fuel_price), Fmt.decimalInput(s.fuelPrice)) { txt ->
                 txt.replace(',', '.').toDoubleOrNull()?.let { v -> repo.update { it.copy(fuelPrice = v.coerceIn(0.0, 10.0)) } }
             }
         }
 
-        SectionCard("So funktioniert's") {
+        SectionCard(stringResource(R.string.settings_section_howto)) {
             Text(
-                "• G-Kräfte: Das Handy erkennt seine Lage über die Schwerkraft. Die Fahrtrichtung wird in den ersten " +
-                    "Beschleunigungs- und Bremsvorgängen automatisch gelernt – die Halterung ist also egal, sie sollte nur fest sein.\n" +
-                    "• 0–50 / 0–100: Wird automatisch gemessen, wenn du aus dem Stand zügig beschleunigst.\n" +
-                    "• Fahrstil: Startet bei 100 Punkten; starke Brems-, Beschleunigungs- und Kurvenmanöver sowie " +
-                    "Zeit über dem Limit ziehen Punkte ab (relativ zur gefahrenen Strecke).\n" +
-                    "• Die Aufzeichnung läuft auch bei ausgeschaltetem Bildschirm weiter. Bei aggressivem Energiesparmodus " +
-                    "ggf. die Akku-Optimierung für FoDrive deaktivieren.",
+                stringResource(R.string.settings_howto),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(Modifier.height(8.dp))
+    }
+}
+
+/** Sprachauswahl als Pills im Racing-Stil (3 pro Zeile) */
+@Composable
+private fun LanguagePicker(selected: String, onSelect: (String) -> Unit) {
+    val systemLabel = stringResource(R.string.language_system)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Lang.options.chunked(3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { (code, name) ->
+                    LanguagePill(
+                        label = if (code.isEmpty()) systemLabel else name,
+                        selected = code == selected,
+                        modifier = Modifier.weight(1f),
+                    ) { if (code != selected) onSelect(code) }
+                }
+                repeat(3 - row.size) { Box(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LanguagePill(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier
+            .height(44.dp)
+            .clip(shape)
+            .background(
+                if (selected) Brush.horizontalGradient(listOf(RedDeep, Red))
+                else Brush.verticalGradient(listOf(Surface2, Color(0xFF131318)))
+            )
+            .border(1.dp, if (selected) Color.White.copy(alpha = 0.22f) else Red.copy(alpha = 0.25f), shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        FitText(
+            label.uppercase(), maxSize = 13f, letterSpacingEm = 0.08f,
+            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

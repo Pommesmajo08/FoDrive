@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="tab_live">Fahrt</string>
+    <string name="tab_history">Verlauf</string>
+    <string name="tab_stats">Statistik</string>
+    <string name="tab_settings">Einstellungen</string>
+
+    <!-- Allgemeine Beschriftungen -->
+    <string name="label_distance">Distanz</string>
+    <string name="label_duration">Dauer</string>
+    <string name="label_moving_time">Fahrzeit</string>
+    <string name="label_avg">Ø</string>
+    <string name="label_avg_moving">Ø Bewegung</string>
+    <string name="label_avg_total">Ø gesamt</string>
+    <string name="label_avg_while_moving">Ø in Bewegung</string>
+    <string name="label_max">Max</string>
+    <string name="label_score">Fahrstil</string>
+    <string name="label_altitude">Höhe</string>
+    <string name="label_climb">Anstieg</string>
+    <string name="label_heading">Richtung</string>
+    <string name="label_total">Gesamt</string>
+    <string name="label_trips">Fahrten</string>
+    <string name="label_top_speed">Top-Speed</string>
+    <string name="label_max_accel">Max Beschl.</string>
+    <string name="label_max_brake">Max Bremsen</string>
+    <string name="label_max_lat">Max Quer</string>
+    <string name="label_harsh_accel">Starkes Beschl.</string>
+    <string name="label_harsh_brake">Starkes Bremsen</string>
+    <string name="label_harsh_corner">Scharfe Kurven</string>
+    <string name="label_speeding">Zu schnell</string>
+    <string name="label_stopped_time">Standzeit</string>
+
+    <!-- Abschnitte -->
+    <string name="section_drive_data">Fahrdaten</string>
+    <string name="section_gforces">G-Kräfte</string>
+    <string name="section_performance">Performance</string>
+    <string name="section_overview">Übersicht</string>
+    <string name="section_costs">Kosten (geschätzt)</string>
+    <string name="section_speed">Geschwindigkeit (%1$s)</string>
+    <string name="section_elevation">Höhenprofil (m)</string>
+    <string name="section_perf_style">Performance &amp; Fahrstil</string>
+    <string name="section_total">Gesamt</string>
+    <string name="section_last_14_days">Distanz der letzten 14 Tage (%1$s)</string>
+    <string name="section_records">Rekorde</string>
+
+    <!-- Live -->
+    <string name="g_long">Längs</string>
+    <string name="g_lat">Quer</string>
+    <string name="g_total">Gesamt</string>
+    <string name="g_calibrating">Sensor kalibriert sich auf die Fahrtrichtung – einfach normal fahren. Bis dahin werden GPS-Werte angezeigt.</string>
+    <string name="btn_end_trip">Fahrt beenden</string>
+    <string name="idle_title">Zeit für eine Fahrt</string>
+    <string name="idle_tip">Tipp: Handy fest in der Halterung befestigen – dann werden die G-Kräfte am genauesten.</string>
+    <string name="idle_no_permission">Ohne Standortberechtigung kann keine Fahrt aufgezeichnet werden. Bitte in den Android-Einstellungen erlauben.</string>
+    <string name="btn_view_last_trip">Letzte Fahrt ansehen</string>
+
+    <!-- Verlauf -->
+    <string name="history_empty">Noch keine Fahrten.\nStarte deine erste Aufzeichnung im Tab „Fahrt“.</string>
+    <plurals name="trips_count">
+        <item quantity="one">%1$d Fahrt</item>
+        <item quantity="other">%1$d Fahrten</item>
+    </plurals>
+
+    <!-- Fahrtdetail -->
+    <string name="trip_details">Fahrtdetails</string>
+    <string name="cd_back">Zurück</string>
+    <string name="cd_rename">Umbenennen</string>
+    <string name="cd_export">Exportieren</string>
+    <string name="export_gpx">Als GPX exportieren</string>
+    <string name="export_csv">Als CSV exportieren</string>
+    <string name="export_failed">Export fehlgeschlagen</string>
+    <string name="export_chooser">Fahrt exportieren</string>
+    <string name="btn_delete">Löschen</string>
+    <string name="btn_save">Speichern</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="rename_title">Fahrt benennen</string>
+    <string name="rename_hint">z. B. Arbeitsweg</string>
+    <string name="delete_title">Fahrt löschen?</string>
+    <string name="delete_text">Die Fahrt und alle Messpunkte werden dauerhaft gelöscht.</string>
+    <string name="time_range">%1$s – %2$s Uhr</string>
+    <string name="label_fuel_used">Verbrauch</string>
+    <string name="label_fuel_cost">Spritkosten</string>
+    <string name="label_per_km">pro km</string>
+    <string name="chart_long_accel">Längsbeschleunigung über die Zeit</string>
+    <string name="chart_accel">Beschl.</string>
+    <string name="chart_brake">Bremsen</string>
+    <string name="map_start">Start</string>
+    <string name="map_finish">Ziel</string>
+    <string name="trip_default_name">Fahrt %1$s</string>
+    <string name="trip_interrupted">Fahrt (unterbrochen)</string>
+
+    <!-- Statistik -->
+    <string name="label_time">Zeit</string>
+    <string name="label_avg_speed">Ø Geschw.</string>
+    <string name="label_avg_score">Ø Fahrstil</string>
+    <string name="label_fuel_approx">Sprit ~</string>
+    <string name="label_longest_trip">Längste Fahrt</string>
+    <string name="label_elevation_total">Höhenmeter</string>
+    <string name="label_events">Ereignisse</string>
+
+    <!-- Einstellungen -->
+    <string name="settings_section_language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="settings_section_display">Anzeige</string>
+    <string name="settings_mph">Meilen / mph verwenden</string>
+    <string name="settings_mph_sub">Statt km und km/h</string>
+    <string name="settings_screen_on">Bildschirm anlassen</string>
+    <string name="settings_screen_on_sub">Während einer Aufzeichnung</string>
+    <string name="settings_section_speed">Tempo-Warnung</string>
+    <string name="settings_speed_limit">Geschwindigkeitslimit (km/h, 0 = aus)</string>
+    <string name="settings_alert">Warnton</string>
+    <string name="settings_alert_sub">Piept, wenn das Limit überschritten wird</string>
+    <string name="settings_speed_note">Änderungen gelten ab der nächsten Fahrt. Zeit über dem Limit fließt in die Fahrstil-Bewertung ein.</string>
+    <string name="settings_section_vehicle">Fahrzeug &amp; Kosten</string>
+    <string name="settings_consumption">Verbrauch (l/100 km)</string>
+    <string name="settings_fuel_price">Spritpreis (€/l)</string>
+    <string name="settings_section_howto">So funktioniert\'s</string>
+    <string name="settings_howto">• G-Kräfte: Das Handy erkennt seine Lage über die Schwerkraft. Die Fahrtrichtung wird in den ersten Beschleunigungs- und Bremsvorgängen automatisch gelernt – die Halterung ist also egal, sie sollte nur fest sein.\n• 0–50 / 0–100: Wird automatisch gemessen, wenn du aus dem Stand zügig beschleunigst.\n• Fahrstil: Startet bei 100 Punkten; starke Brems-, Beschleunigungs- und Kurvenmanöver sowie Zeit über dem Limit ziehen Punkte ab (relativ zur gefahrenen Strecke).\n• Die Aufzeichnung läuft auch bei ausgeschaltetem Bildschirm weiter. Bei aggressivem Energiesparmodus ggf. die Akku-Optimierung für FoDrive deaktivieren.</string>
+
+    <!-- Benachrichtigung -->
+    <string name="channel_tracking">Fahrtaufzeichnung</string>
+    <string name="channel_tracking_desc">Zeigt an, dass eine Fahrt aufgezeichnet wird</string>
+    <string name="notif_title">Fahrt wird aufgezeichnet</string>
+    <string name="notif_waiting_gps">Warte auf GPS-Signal…</string>
+
+    <!-- Android Auto -->
+    <string name="car_ready">Bereit</string>
+    <string name="car_hint">Tippe auf START, um eine Fahrt\naufzuzeichnen.</string>
+    <string name="car_start">Start</string>
+    <string name="car_stop">Stopp</string>
+    <string name="car_no_permission">Standortberechtigung fehlt – bitte am Handy erlauben</string>
+    <string name="car_open_phone">Bitte FoDrive einmal am Handy öffnen und den Standort erlauben</string>
+    <string name="car_start_failed">Start nicht möglich – bitte die Fahrt am Handy starten</string>
+
+    <string-array name="compass_dirs">
+        <item>N</item><item>NO</item><item>O</item><item>SO</item>
+        <item>S</item><item>SW</item><item>W</item><item>NW</item>
+    </string-array>
+</resources>

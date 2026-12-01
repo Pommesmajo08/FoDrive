@@ -1,0 +1,30 @@
+FoDrive macht aus deinem Handy einen Fahrdaten-Recorder im Racing-Look. Starte eine Fahrt mit einem Tipp und sieh live, was dein Auto gerade tut.
+
+<b>LIVE WÄHREND DER FAHRT</b>
+• Roter Tacho mit Glow, Max- und Limit-Markierung
+• G-Meter mit Spur und Spitzenwerten für Beschleunigen, Bremsen und Kurven
+• Automatische 0–50- und 0–100-km/h-Messung mit Live-Launch-Timer
+• Distanz, Fahrzeit, Ø-Geschwindigkeit, Höhe, Anstieg, Himmelsrichtung
+• GPS-Genauigkeit und Satelliten im Blick
+• Optionale Tempo-Warnung mit Warnton
+
+<b>JEDE FAHRT IM DETAIL</b>
+• Karte mit nach Tempo eingefärbter Route
+• Geschwindigkeits- und Höhenprofil
+• G-G-Diagramm und Längsbeschleunigung über die Zeit
+• Fahrstil-Score von 0 bis 100
+• Geschätzte Spritkosten
+• Export als GPX oder CSV
+
+<b>STATISTIK & REKORDE</b>
+Gesamtkilometer, Kilometer pro Tag, Top-Speed, beste 0–100-Zeit, stärkste G-Kräfte und mehr.
+
+<b>FUNKTIONIERT IN JEDER HALTERUNG</b>
+FoDrive lernt die Fahrtrichtung in den ersten Beschleunigungs- und Bremsmanövern selbst – egal wie das Handy montiert ist. Die Aufzeichnung läuft auch bei ausgeschaltetem Bildschirm weiter.
+
+<b>DEINE DATEN BLEIBEN BEI DIR</b>
+Kein Konto, keine Werbung, kein Tracking. Alle Fahrten werden nur auf deinem Gerät gespeichert.
+
+Sprachen: Deutsch, English, Français, Español, Italiano. Einheiten: km/h oder mph.
+
+Hinweis: Bitte bediene das Handy nicht während der Fahrt. Starte die Aufzeichnung vor dem Losfahren und halte dich an die Verkehrsregeln. FoDrive ist kein Messgerät für amtliche oder sicherheitsrelevante Zwecke.

@@ -12,9 +12,16 @@ Sprache der App und der Kommunikation mit dem Nutzer: **Deutsch**.
 ## 1. Schnellstart
 
 ```bat
-:: Bauen (im Projektordner)
-gradlew.bat assembleRelease
-:: Ergebnis: app\build\outputs\apk\release\app-release.apk  (wird zusätzlich als FoDrive.apk ins Projektroot kopiert)
+:: Private Version (mit Android Auto, Debug-Key) bauen
+gradlew.bat assembleFullRelease
+:: Ergebnis: app\build\outputs\apk\full\release\app-full-release.apk  (manuell als FoDrive.apk ins Projektroot kopieren)
+
+:: Play-Store-Bundle (ohne Android Auto, Upload-Schlüssel) – Details: docs\play-store\README.md
+gradlew.bat bundlePlayRelease
+:: Ergebnis: app\build\outputs\bundle\playRelease\app-play-release.aab  (Kopie: FoDrive-play.aab)
+
+:: Testversion parallel zur installierten App (Paket de.fodrive.app.beta, „FoDrive Beta“)
+gradlew.bat assembleFullBeta
 
 :: Auf das per USB verbundene Handy installieren
 adb install -r FoDrive.apk
@@ -85,7 +92,7 @@ Das Projekt ist **noch kein Git-Repository**. Zum Mitnehmen den Ordner ohne `app
 - **Fahrtdetail:** dunkle OSM-Karte mit nach Tempo eingefärbter Route (gelb → rot), Geschwindigkeits- und
   Höhenprofil, G-G-Diagramm, Längsbeschleunigung über Zeit, Spritkosten, Umbenennen, Löschen, Export GPX/CSV.
 - **Statistik:** Gesamtwerte, km pro Tag (14 Tage), Rekorde.
-- **Einstellungen:** km/h ↔ mph, Bildschirm an lassen, Tempo-Limit + Warnton, Verbrauch, Spritpreis.
+- **Einstellungen:** Sprache (System/DE/EN/FR/ES/IT), km/h ↔ mph, Bildschirm an lassen, Tempo-Limit + Warnton, Verbrauch, Spritpreis.
 - Aufzeichnung als **Foreground Service** (läuft bei ausgeschaltetem Display), Stopp auch aus der Benachrichtigung.
   Abgebrochene Fahrten (App gekillt) werden beim nächsten App-Start repariert.
 
@@ -96,8 +103,13 @@ sichtbarer, selbst gezeichneter START/STOPP-Button.
 
 ## 4. Architektur & Dateien
 
-Paket `de.fodrive.app`, minSdk 26, target/compileSdk 35, Kotlin 2.0.21, AGP 8.7.3, KSP.
+Paket `de.fodrive.app`, minSdk 26, target/compileSdk 36 (Play-Pflicht seit 31.08.2026; AGP 8.7 mit `android.suppressUnsupportedCompileSdk=36`), Kotlin 2.0.21, AGP 8.7.3, KSP.
 Kein ViewModel-Layer – Composables lesen direkt aus `Graph` (Service-Locator) und `LiveState`.
+
+**Produkt-Varianten (Dimension `dist`):** `play` = Play Store, ohne Android Auto, signiert mit Upload-Schlüssel
+(`keystore.properties`, nicht im Repo); `full` = privat, mit Android Auto, Debug-Key. Android-Auto-Code, -Manifest
+und -Ressourcen liegen in `app/src/full/`, alles andere in `app/src/main/`. `androidx.car.app` ist `fullImplementation`.
+Build-Typ `beta` (beide Varianten) = Paket `.beta`, Name „FoDrive Beta“, Debug-Key.
 
 | Datei | Zweck |
 |---|---|
@@ -116,13 +128,19 @@ Kein ViewModel-Layer – Composables lesen direkt aus `Graph` (Service-Locator) 
 | `ui/Charts.kt` | `LineChart`, `GGDiagram`, `BarChart` (Canvas + TextMeasurer, keine Chart-Library) |
 | `ui/TripMap.kt` | osmdroid-`MapView` in `AndroidView`, dunkler ColorMatrix-Filter, Route nach Tempo eingefärbt |
 | `ui/LiveScreen.kt`, `HistoryScreen.kt`, `TripDetailScreen.kt`, `StatsScreen.kt`, `SettingsScreen.kt` | Screens |
-| `util/Util.kt` | `G`-Konstante, `Geo` (Haversine, Winkeldifferenz, Kompass), `Fmt` (deutsche Formatierung) |
+| `util/Util.kt` | `G`-Konstante, `Geo` (Haversine, Winkeldifferenz, Kompass), `Fmt` (Formatierung passend zur App-Sprache) |
+| `util/Lang.kt` | App-Sprache: `Lang.options`, `Lang.code` (aus Einstellungen), `Lang.wrap(context)`, `Lang.Res` (für CarContext) |
+| `res/values*/strings.xml` | Alle UI-Texte. `values/` = Englisch (Fallback), `values-de/`, `-fr/`, `-es/`, `-it/` |
 | `util/Exporter.kt` | GPX/CSV in `cacheDir/exports`, Teilen über FileProvider |
-| `car/FoDriveCarService.kt` | `CarAppService` (Kategorie NAVIGATION, `ALLOW_ALL_HOSTS_VALIDATOR`) + `FoDriveSession` |
-| `car/DashboardScreen.kt` | `NavigationTemplate` mit ActionStrip (Start/Stopp), registriert den SurfaceCallback, Berechtigungen/Start des Service |
-| `car/DashboardRenderer.kt` | `SurfaceCallback`: zeichnet mit `android.graphics.Canvas` bei ~30 fps Tacho, G-Meter, Kacheln und den Button; `onClick(x, y)` löst Start/Stopp aus |
+| `full: car/FoDriveCarService.kt` | `CarAppService` (Kategorie NAVIGATION, `ALLOW_ALL_HOSTS_VALIDATOR`) + `FoDriveSession` |
+| `full: car/DashboardScreen.kt` | `NavigationTemplate` mit ActionStrip (Start/Stopp), registriert den SurfaceCallback, Berechtigungen/Start des Service |
+| `full: car/DashboardRenderer.kt` | `SurfaceCallback`: zeichnet mit `android.graphics.Canvas` bei ~30 fps Tacho, G-Meter, Kacheln und den Button; `onClick(x, y)` löst Start/Stopp aus |
 | `tools/android-auto-test.bat`, `tools/dhu-fodrive.ini` | Startet die DHU (adb forward 5277, 1280×720, Touch). Kopie liegt als „Android Auto Test.bat“ auf dem Desktop |
-| `FoDrive.apk` | Zuletzt gebaute Release-APK (mit Debug-Key signiert) |
+| `FoDrive.apk` | Zuletzt gebaute private Release-APK (`full`, mit Debug-Key signiert) |
+| `FoDrive-play.aab` | Zuletzt gebautes Play-Store-Bundle (`play`, Upload-Schlüssel) |
+| `docs/play-store/` | Release-Checkliste (`README.md`), Store-Grafiken (Icon 512, Feature-Grafik 1024×500, HTML-Quellen) |
+| `docs/privacy-policy.md` | Datenschutzerklärung DE/EN (E-Mail noch eintragen, dann hosten) |
+| `fastlane/metadata/android/<sprache>/` | Store-Texte (Titel, Kurz-/Langbeschreibung, Changelogs) in 5 Sprachen |
 | `README.md`, `docs/banner.svg` | Projekt-README im Racing-Look (für GitHub); Banner ist ein handgebautes SVG mit Tacho |
 
 **Bibliotheken:** Compose BOM 2024.12.01 (Material3, material-icons-extended), activity-compose 1.9.3,
@@ -151,7 +169,7 @@ Konvention: `gLong` + = beschleunigen, − = bremsen; `gLat` + = rechts. Im G-Me
 
 **Android Auto**
 - Nur Navigations-Apps bekommen eine freie Zeichenfläche → FoDrive meldet sich als `category.NAVIGATION`.
-  **Damit nicht Play-Store-tauglich**, nur privat nutzbar: In Android Auto Entwicklermodus (10× auf „Version“)
+  **Damit nicht Play-Store-tauglich** → nur in der Variante `full`, privat nutzbar: In Android Auto Entwicklermodus (10× auf „Version“)
   und **„Unbekannte Quellen“** aktivieren.
 - **Alle Daten kommen vom Handy.** Das Auto des Nutzers liefert keine Fahrzeugdaten – eine CarInfo-Anbindung
   (Tacho/Tank/km) wurde gebaut und auf Wunsch wieder entfernt. Nicht wieder einbauen.
@@ -168,6 +186,17 @@ Konvention: `gLong` + = beschleunigen, − = bremsen; `gLat` + = rechts. Im G-Me
 - Neue UI-Elemente bitte in diesem Stil halten und die Bausteine aus `Components.kt` wiederverwenden.
 
 ---
+
+**Mehrsprachigkeit**
+- Keine Texte im Code hart verdrahten – immer `stringResource(R.string.…)` bzw. `getString` und den Schlüssel in
+  **allen** `values*/strings.xml` anlegen (Lint `MissingTranslation` bricht sonst den Release-Build ab).
+- Sprachwahl liegt in `AppSettings.language` ("" = System). `MainActivity` und `TrackingService` wrappen ihren
+  Context in `attachBaseContext(Lang.wrap(...))`; die Activity ruft bei Sprachwechsel `recreate()` auf.
+  Android Auto nutzt `Lang.Res(carContext)`. Systemsprache ohne Übersetzung → Englisch.
+- Zahlen/Datum/Währung über `Fmt` (nutzt `Lang.locale`) – kein `Locale.GERMANY` mehr verwenden.
+  GPX/CSV-Export bleibt bewusst `Locale.US`.
+- Racing-Begriffe START, MAX, REC, LAUNCH, READY TO DRIVE, STANDBY sind absichtlich in allen Sprachen gleich.
+- Neue Sprache: `values-xx/strings.xml` anlegen und in `Lang.options` eintragen.
 
 ## 6. Aktueller Stand & offene Punkte
 
@@ -186,7 +215,9 @@ Konvention: `gLong` + = beschleunigen, − = bremsen; `gLat` + = rechts. Im G-Me
 3. Echte Fahrt: Plausibilität der G-Kräfte, der Kalibrierung, der 0–100-Messung und der Harsh-Event-Schwellen.
 
 **Bekannte Einschränkungen / Ideen:**
-- Release-APK ist mit dem **Debug-Key** signiert (`signingConfig = debug` in `app/build.gradle.kts`) – für private
+- Upload-Schlüssel für den Play Store: `%USERPROFILE%\.android\fodrive-upload.jks` + `keystore.properties` (Passwort) –
+  **beides sichern** und am Heim-PC ins Projekt kopieren. Ohne die Datei ist `bundlePlayRelease` unsigniert.
+- Private Release-APK (`full`) ist mit dem **Debug-Key** signiert (`signingConfig = debug` in `app/build.gradle.kts`) – für private
   Nutzung okay, für Updates auf anderen PCs: Debug-Keystore liegt in `%USERPROFILE%\.android\debug.keystore`.
   **Zuhause wird ein anderer Debug-Key erzeugt → Installation über die alte App schlägt fehl** (Signaturkonflikt).
   Lösung: `debug.keystore` vom Arbeits-PC mitnehmen oder die App vorher deinstallieren (löscht die Fahrten!).
@@ -217,6 +248,8 @@ DHU-Konfiguration: `tools\dhu-fodrive.ini` (1280×720, 160 dpi, Touch, Nachtmodu
   sind dort verdeckt → Importe verwenden.
 - In Composables Room-Flows immer mit `remember { dao.observe...() }` erzeugen, sonst wird bei jeder Recomposition neu abonniert.
 - Build mit Git Bash: `export JAVA_HOME="/c/Users/<NAME>/AndroidDev/jdk17" && ./gradlew assembleRelease`.
+- „Prozess kann nicht auf die Datei zugreifen“ / `clean` schlägt fehl → `./gradlew --stop` und neu bauen (Gradle-Daemon hält Lint-Jars offen).
+- JDK 26 läuft nicht mit Gradle 8.9 → immer ein JDK 17 als `JAVA_HOME` setzen.
 - adb: `<SDK>\platform-tools\adb.exe`; nach `adb install -r` mit `adb logcat -c` das Log leeren und nach dem Test
   `adb logcat -d -b crash` auslesen.
 

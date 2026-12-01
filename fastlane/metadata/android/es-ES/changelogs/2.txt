@@ -1,0 +1,1 @@
+Primera versión en Play Store: velocímetro en directo, medidor G, crono 0–100, puntuación, mapa, estadísticas. En 5 idiomas.

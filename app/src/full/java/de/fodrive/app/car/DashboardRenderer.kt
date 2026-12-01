@@ -20,10 +20,11 @@ import androidx.car.app.CarContext
 import androidx.car.app.SurfaceCallback
 import androidx.car.app.SurfaceContainer
 import de.fodrive.app.data.Graph
+import de.fodrive.app.R
+import de.fodrive.app.util.Lang
 import de.fodrive.app.tracking.LiveSnapshot
 import de.fodrive.app.tracking.LiveState
 import de.fodrive.app.util.Fmt
-import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -37,6 +38,9 @@ class DashboardRenderer(
     private val ctx: CarContext,
     private val onToggle: () -> Unit,
 ) : SurfaceCallback {
+
+    private val res = Lang.Res(ctx)
+    private fun up(id: Int) = res.str(id).uppercase(Fmt.locale)
 
     private val handler = Handler(Looper.getMainLooper())
     private var surface: Surface? = null
@@ -209,8 +213,8 @@ class DashboardRenderer(
         val gv = 26f * d
         var ty = y + gm * 0.12f
         listOf(
-            Triple("LÄNGS", live.gLong, if (live.gLong >= 0) accel else red),
-            Triple("QUER", live.gLat, lat),
+            Triple(up(R.string.g_long), live.gLong, if (live.gLong >= 0) accel else red),
+            Triple(up(R.string.g_lat), live.gLat, lat),
             Triple("MAX", max(live.maxAccelG, max(live.maxBrakeG, live.maxLatG)), textHi),
         ).forEach { (label, v, col) ->
             drawText(c, label, gxText, ty + gl, gl * 0.8f, textLo, spacing = 0.12f)
@@ -220,11 +224,12 @@ class DashboardRenderer(
         y += gm + pad
 
         // Kacheln 2x2
+        val scoreLabel = up(R.string.label_score)
         val tiles = if (live.recording) listOf(
-            "DISTANZ" to Fmt.distance(live.distanceM, mph),
-            "FAHRZEIT" to Fmt.duration(live.elapsedMs),
-            "Ø" to Fmt.speedWithUnit(live.avgSpeedMs, mph),
-            "FAHRSTIL" to "${live.score}/100",
+            up(R.string.label_distance) to Fmt.distance(live.distanceM, mph),
+            up(R.string.label_moving_time) to Fmt.duration(live.elapsedMs),
+            up(R.string.label_avg) to Fmt.speedWithUnit(live.avgSpeedMs, mph),
+            scoreLabel to "${live.score}/100",
         ) else emptyList()
         val tileH = min((area.bottom - pad - bottomReserve - y - pad * 0.6f) / 2f, 64f * d)
         if (tiles.isNotEmpty() && tileH > 34f * d) {
@@ -232,12 +237,13 @@ class DashboardRenderer(
             tiles.forEachIndexed { i, (label, value) ->
                 val tx = rx + (i % 2) * (tileW + pad * 0.6f)
                 val tyy = y + (i / 2) * (tileH + pad * 0.6f)
-                drawTile(c, tx, tyy, tileW, tileH, label, value, if (label == "FAHRSTIL") scoreColor(live.score) else textHi)
+                drawTile(c, tx, tyy, tileW, tileH, label, value, if (label == scoreLabel) scoreColor(live.score) else textHi)
             }
         } else if (!live.recording) {
-            drawText(c, "BEREIT", rx, y + 28f * d, 28f * d, textHi, italic = true, spacing = 0.08f)
-            drawText(c, "Tippe auf START, um eine Fahrt", rx, y + 56f * d, 16f * d, textLo)
-            drawText(c, "aufzuzeichnen.", rx, y + 76f * d, 16f * d, textLo)
+            drawText(c, up(R.string.car_ready), rx, y + 28f * d, 28f * d, textHi, italic = true, spacing = 0.08f)
+            res.str(R.string.car_hint).split('\n').forEachIndexed { i, line ->
+                drawText(c, line, rx, y + (56f + 20f * i) * d, 16f * d, textLo)
+            }
         }
 
         drawButton(c, live.recording)
@@ -282,7 +288,7 @@ class DashboardRenderer(
             c.drawRoundRect(r, rad, rad, fill)
         }
 
-        val label = if (recording) "FAHRT BEENDEN" else "START"
+        val label = if (recording) up(R.string.btn_end_trip) else "START"
         val ts = min(24f * d, r.height() * 0.42f)
         val iconS = ts * 0.75f
         val gap = 12f * d
@@ -437,7 +443,7 @@ class DashboardRenderer(
         // Zentrum
         val numSize = radiusOuter * 0.5f
         drawText(
-            c, String.format(Locale.GERMANY, "%.0f", max(0f, speed)), cx, cy + numSize * 0.32f, numSize,
+            c, String.format(Fmt.locale, "%.0f", max(0f, speed)), cx, cy + numSize * 0.32f, numSize,
             if (speeding) red else textHi, Paint.Align.CENTER, italic = true,
         )
         drawText(c, Fmt.speedUnit(mph).uppercase(), cx, cy + numSize * 0.32f + radiusOuter * 0.14f, radiusOuter * 0.09f, textLo, Paint.Align.CENTER, spacing = 0.2f)

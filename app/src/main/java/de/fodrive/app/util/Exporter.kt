@@ -3,6 +3,7 @@ package de.fodrive.app.util
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
+import de.fodrive.app.R
 import de.fodrive.app.data.TrackPoint
 import de.fodrive.app.data.Trip
 import java.io.File
@@ -22,7 +23,8 @@ object Exporter {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm", Locale.US).format(Date(trip.startTime))
         val file = File(dir, "fodrive_$stamp.${format.ext}")
-        file.writeText(if (format == Format.GPX) gpx(trip, points) else csv(points))
+        val name = trip.name ?: context.getString(R.string.trip_default_name, Fmt.dateTime(trip.startTime))
+        file.writeText(if (format == Format.GPX) gpx(name, points) else csv(points))
         return file
     }
 
@@ -34,16 +36,16 @@ object Exporter {
             putExtra(Intent.EXTRA_SUBJECT, file.name)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, "Fahrt exportieren").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(Intent.createChooser(send, context.getString(R.string.export_chooser)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun iso(ms: Long): String =
         SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ms))
 
-    private fun gpx(trip: Trip, points: List<TrackPoint>): String = buildString {
+    private fun gpx(name: String, points: List<TrackPoint>): String = buildString {
         append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
         append("<gpx version=\"1.1\" creator=\"FoDrive\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n")
-        append("  <trk>\n    <name>").append(escape(trip.name ?: "Fahrt ${Fmt.dateTime(trip.startTime)}")).append("</name>\n")
+        append("  <trk>\n    <name>").append(escape(name)).append("</name>\n")
         append("    <trkseg>\n")
         for (p in points) {
             append("      <trkpt lat=\"").append(p.lat).append("\" lon=\"").append(p.lon).append("\">")

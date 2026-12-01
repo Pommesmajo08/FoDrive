@@ -39,6 +39,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.fodrive.app.data.Graph
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import de.fodrive.app.R
 import de.fodrive.app.data.Trip
 import de.fodrive.app.util.Fmt
 
@@ -50,14 +53,14 @@ fun HistoryScreen(onOpenTrip: (Long) -> Unit) {
     val list = trips
 
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) { ScreenTitle("Verlauf") }
+        Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) { ScreenTitle(stringResource(R.string.tab_history)) }
         if (list != null && list.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Filled.History, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.padding(6.dp))
                     Text(
-                        "Noch keine Fahrten.\nStarte deine erste Aufzeichnung im Tab „Fahrt“.",
+                        stringResource(R.string.history_empty),
                         textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -75,7 +78,7 @@ fun HistoryScreen(onOpenTrip: (Long) -> Unit) {
                     Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                         Text(month.uppercase(), style = MaterialTheme.typography.titleSmall, letterSpacing = 1.5.sp, color = Red, modifier = Modifier.weight(1f))
                         Text(
-                            "${monthTrips.size} Fahrten · ${Fmt.distance(km, settings.useMph)}",
+                            "${pluralStringResource(R.plurals.trips_count, monthTrips.size, monthTrips.size)} · ${Fmt.distance(km, settings.useMph)}",
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -106,10 +109,10 @@ private fun TripCard(trip: Trip, mph: Boolean, onClick: () -> Unit) {
                 }
                 Spacer(Modifier.padding(3.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Mini(Fmt.distance(trip.distanceM, mph), "Distanz")
-                    Mini(Fmt.duration(trip.durationMs), "Dauer")
-                    Mini(Fmt.speedWithUnit(trip.avgSpeedMs, mph), "Ø")
-                    Mini(Fmt.speedWithUnit(trip.maxSpeedMs, mph), "Max")
+                    Mini(Fmt.distance(trip.distanceM, mph), stringResource(R.string.label_distance))
+                    Mini(Fmt.duration(trip.durationMs), stringResource(R.string.label_duration))
+                    Mini(Fmt.speedWithUnit(trip.avgSpeedMs, mph), stringResource(R.string.label_avg))
+                    Mini(Fmt.speedWithUnit(trip.maxSpeedMs, mph), stringResource(R.string.label_max))
                 }
             }
             Spacer(Modifier.width(10.dp))

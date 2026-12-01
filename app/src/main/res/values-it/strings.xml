@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigazione -->
+    <string name="tab_live">Guida</string>
+    <string name="tab_history">Cronologia</string>
+    <string name="tab_stats">Statistiche</string>
+    <string name="tab_settings">Impostazioni</string>
+
+    <!-- Etichette -->
+    <string name="label_distance">Distanza</string>
+    <string name="label_duration">Durata</string>
+    <string name="label_moving_time">Tempo di guida</string>
+    <string name="label_avg">Media</string>
+    <string name="label_avg_moving">Media in movimento</string>
+    <string name="label_avg_total">Media totale</string>
+    <string name="label_avg_while_moving">Media in movimento</string>
+    <string name="label_max">Max</string>
+    <string name="label_score">Stile di guida</string>
+    <string name="label_altitude">Altitudine</string>
+    <string name="label_climb">Dislivello +</string>
+    <string name="label_heading">Direzione</string>
+    <string name="label_total">Totale</string>
+    <string name="label_trips">Viaggi</string>
+    <string name="label_top_speed">Velocità max</string>
+    <string name="label_max_accel">Accel. max</string>
+    <string name="label_max_brake">Frenata max</string>
+    <string name="label_max_lat">Laterale max</string>
+    <string name="label_harsh_accel">Accel. brusche</string>
+    <string name="label_harsh_brake">Frenate brusche</string>
+    <string name="label_harsh_corner">Curve strette</string>
+    <string name="label_speeding">Eccesso di velocità</string>
+    <string name="label_stopped_time">Tempo da fermo</string>
+
+    <!-- Sezioni -->
+    <string name="section_drive_data">Dati di guida</string>
+    <string name="section_gforces">Forze G</string>
+    <string name="section_performance">Prestazioni</string>
+    <string name="section_overview">Panoramica</string>
+    <string name="section_costs">Costi (stimati)</string>
+    <string name="section_speed">Velocità (%1$s)</string>
+    <string name="section_elevation">Profilo altimetrico (m)</string>
+    <string name="section_perf_style">Prestazioni e stile di guida</string>
+    <string name="section_total">Complessivo</string>
+    <string name="section_last_14_days">Distanza degli ultimi 14 giorni (%1$s)</string>
+    <string name="section_records">Record</string>
+
+    <!-- Live -->
+    <string name="g_long">Longit.</string>
+    <string name="g_lat">Laterale</string>
+    <string name="g_total">Totale</string>
+    <string name="g_calibrating">Il sensore si sta calibrando sulla direzione di marcia – guida normalmente. Nel frattempo vengono mostrati i valori GPS.</string>
+    <string name="btn_end_trip">Termina viaggio</string>
+    <string name="idle_title">Si parte!</string>
+    <string name="idle_tip">Consiglio: fissa bene il telefono nel supporto – così le forze G saranno più precise.</string>
+    <string name="idle_no_permission">Senza autorizzazione alla posizione non è possibile registrare viaggi. Consentila nelle impostazioni di Android.</string>
+    <string name="btn_view_last_trip">Vedi ultimo viaggio</string>
+
+    <!-- Cronologia -->
+    <string name="history_empty">Ancora nessun viaggio.\nAvvia la tua prima registrazione nella scheda «Guida».</string>
+    <plurals name="trips_count">
+        <item quantity="one">%1$d viaggio</item>
+        <item quantity="many">%1$d viaggi</item>
+        <item quantity="other">%1$d viaggi</item>
+    </plurals>
+
+    <!-- Dettaglio viaggio -->
+    <string name="trip_details">Dettagli viaggio</string>
+    <string name="cd_back">Indietro</string>
+    <string name="cd_rename">Rinomina</string>
+    <string name="cd_export">Esporta</string>
+    <string name="export_gpx">Esporta come GPX</string>
+    <string name="export_csv">Esporta come CSV</string>
+    <string name="export_failed">Esportazione non riuscita</string>
+    <string name="export_chooser">Esporta viaggio</string>
+    <string name="btn_delete">Elimina</string>
+    <string name="btn_save">Salva</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="rename_title">Rinomina viaggio</string>
+    <string name="rename_hint">es. Casa-lavoro</string>
+    <string name="delete_title">Eliminare il viaggio?</string>
+    <string name="delete_text">Il viaggio e tutti i suoi punti di misura verranno eliminati definitivamente.</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="label_fuel_used">Consumo</string>
+    <string name="label_fuel_cost">Costo carburante</string>
+    <string name="label_per_km">al km</string>
+    <string name="chart_long_accel">Accelerazione longitudinale nel tempo</string>
+    <string name="chart_accel">Accel.</string>
+    <string name="chart_brake">Frenata</string>
+    <string name="map_start">Partenza</string>
+    <string name="map_finish">Arrivo</string>
+    <string name="trip_default_name">Viaggio %1$s</string>
+    <string name="trip_interrupted">Viaggio (interrotto)</string>
+
+    <!-- Statistiche -->
+    <string name="label_time">Tempo</string>
+    <string name="label_avg_speed">Vel. media</string>
+    <string name="label_avg_score">Stile medio</string>
+    <string name="label_fuel_approx">Carburante ~</string>
+    <string name="label_longest_trip">Viaggio più lungo</string>
+    <string name="label_elevation_total">Dislivello</string>
+    <string name="label_events">Eventi</string>
+
+    <!-- Impostazioni -->
+    <string name="settings_section_language">Lingua</string>
+    <string name="language_system">Lingua di sistema</string>
+    <string name="settings_section_display">Display</string>
+    <string name="settings_mph">Usa miglia / mph</string>
+    <string name="settings_mph_sub">Invece di km e km/h</string>
+    <string name="settings_screen_on">Mantieni schermo acceso</string>
+    <string name="settings_screen_on_sub">Durante la registrazione</string>
+    <string name="settings_section_speed">Avviso velocità</string>
+    <string name="settings_speed_limit">Limite di velocità (km/h, 0 = disattivato)</string>
+    <string name="settings_alert">Segnale acustico</string>
+    <string name="settings_alert_sub">Emette un bip quando il limite viene superato</string>
+    <string name="settings_speed_note">Le modifiche valgono dal prossimo viaggio. Il tempo sopra il limite incide sul punteggio di guida.</string>
+    <string name="settings_section_vehicle">Veicolo e costi</string>
+    <string name="settings_consumption">Consumo (l/100 km)</string>
+    <string name="settings_fuel_price">Prezzo carburante (€/l)</string>
+    <string name="settings_section_howto">Come funziona</string>
+    <string name="settings_howto">• Forze G: il telefono rileva il proprio orientamento tramite la gravità. La direzione di marcia viene appresa automaticamente durante le prime accelerazioni e frenate – il supporto non importa, basta che sia ben fisso.\n• 0–50 / 0–100: misurato automaticamente quando acceleri con decisione da fermo.\n• Stile di guida: parte da 100 punti; frenate, accelerazioni e curve brusche e il tempo sopra il limite tolgono punti (in rapporto alla distanza percorsa).\n• La registrazione continua anche a schermo spento. Con un risparmio energetico aggressivo, disattiva l\'ottimizzazione della batteria per FoDrive.</string>
+
+    <!-- Notifica -->
+    <string name="channel_tracking">Registrazione viaggio</string>
+    <string name="channel_tracking_desc">Indica che un viaggio è in registrazione</string>
+    <string name="notif_title">Registrazione viaggio in corso</string>
+    <string name="notif_waiting_gps">In attesa del segnale GPS…</string>
+
+    <!-- Android Auto -->
+    <string name="car_ready">Pronto</string>
+    <string name="car_hint">Tocca START per registrare\nun viaggio.</string>
+    <string name="car_start">Avvia</string>
+    <string name="car_stop">Stop</string>
+    <string name="car_no_permission">Autorizzazione alla posizione mancante – consentila sul telefono</string>
+    <string name="car_open_phone">Apri FoDrive una volta sul telefono e consenti la posizione</string>
+    <string name="car_start_failed">Impossibile avviare – avvia il viaggio sul telefono</string>
+
+    <string-array name="compass_dirs">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item>
+        <item>S</item><item>SO</item><item>O</item><item>NO</item>
+    </string-array>
+</resources>

@@ -20,6 +20,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -167,4 +172,25 @@ fun RedButton(text: String, icon: ImageVector?, onClick: () -> Unit, modifier: M
         }
         Text(text.uppercase(), color = Color.White, style = MaterialTheme.typography.titleMedium, fontSize = 18.sp, letterSpacing = 2.sp)
     }
+}
+
+/** Einzeiliger Text, der sich verkleinert, bis er passt (für lange Wörter in manchen Sprachen) */
+@Composable
+fun FitText(
+    text: String,
+    maxSize: Float,
+    color: Color = Color.Unspecified,
+    minSize: Float = 7f,
+    letterSpacingEm: Float = 0.07f,
+    fontFamily: androidx.compose.ui.text.font.FontFamily? = de.fodrive.app.ui.theme.RacingFont,
+) {
+    var size by remember(text, maxSize) { mutableStateOf(maxSize) }
+    var ready by remember(text, maxSize) { mutableStateOf(false) }
+    Text(
+        text,
+        color = color, fontFamily = fontFamily, fontSize = size.sp, letterSpacing = (size * letterSpacingEm).sp,
+        maxLines = 1, softWrap = false,
+        modifier = Modifier.drawWithContent { if (ready) drawContent() },
+        onTextLayout = { r -> if (r.hasVisualOverflow && size > minSize) size -= 0.5f else ready = true },
+    )
 }

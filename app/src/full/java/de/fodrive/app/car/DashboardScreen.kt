@@ -17,6 +17,8 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import de.fodrive.app.R
+import de.fodrive.app.data.Graph
+import de.fodrive.app.util.Lang
 import de.fodrive.app.tracking.LiveState
 import de.fodrive.app.tracking.TrackingService
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -27,6 +29,7 @@ import kotlinx.coroutines.launch
 /** Vollbild-Dashboard für Android Auto mit Start/Stopp-Schaltfläche */
 class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycleObserver {
 
+    private val res = Lang.Res(carContext)
     private val renderer = DashboardRenderer(carContext) { toggleRecording() }
 
     init {
@@ -39,6 +42,9 @@ class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifec
         lifecycleScope.launch {
             LiveState.state.map { it.recording }.distinctUntilChanged().drop(1).collect { invalidate() }
         }
+        lifecycleScope.launch {
+            Graph.settings.flow.map { it.language }.distinctUntilChanged().drop(1).collect { invalidate() }
+        }
     }
 
     override fun onDestroy(owner: LifecycleOwner) {
@@ -48,7 +54,7 @@ class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifec
     override fun onGetTemplate(): Template {
         val recording = LiveState.state.value.recording
         val toggle = Action.Builder()
-            .setTitle(if (recording) "Stopp" else "Start")
+            .setTitle(res.str(if (recording) R.string.car_stop else R.string.car_start))
             .setIcon(
                 CarIcon.Builder(
                     IconCompat.createWithResource(carContext, if (recording) R.drawable.ic_car_stop else R.drawable.ic_car_play)
@@ -77,10 +83,10 @@ class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifec
                 listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
             ) { grantedList, _ ->
                 if (Manifest.permission.ACCESS_FINE_LOCATION in grantedList) startService()
-                else toast("Standortberechtigung fehlt – bitte am Handy erlauben")
+                else toast(res.str(R.string.car_no_permission))
             }
         } catch (e: Exception) {
-            toast("Bitte FoDrive einmal am Handy öffnen und den Standort erlauben")
+            toast(res.str(R.string.car_open_phone))
         }
     }
 
@@ -88,7 +94,7 @@ class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifec
         try {
             TrackingService.start(carContext)
         } catch (e: Exception) {
-            toast("Start nicht möglich – bitte die Fahrt am Handy starten")
+            toast(res.str(R.string.car_start_failed))
         }
     }
 

@@ -1,5 +1,7 @@
 package de.fodrive.app.ui
 
+import de.fodrive.app.R
+
 import android.annotation.SuppressLint
 import android.graphics.Color as AColor
 import androidx.compose.runtime.Composable
@@ -112,10 +114,10 @@ private fun drawRoute(mv: MapView, points: List<TrackPoint>) {
         }
     }
     mv.overlays.add(Marker(mv).apply {
-        position = geo.first(); title = "Start"; setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+        position = geo.first(); title = mv.context.getString(R.string.map_start); setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
     })
     mv.overlays.add(Marker(mv).apply {
-        position = geo.last(); title = "Ziel"; setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+        position = geo.last(); title = mv.context.getString(R.string.map_finish); setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
     })
     val box = BoundingBox.fromGeoPoints(geo).increaseByScale(1.25f)
     val zoom = { mv.zoomToBoundingBox(box, false, 40) }

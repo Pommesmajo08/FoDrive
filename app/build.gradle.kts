@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -5,16 +7,49 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// Upload-Schlüssel für den Play Store (Datei liegt NICHT im Repo, siehe keystore.properties)
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 android {
     namespace = "de.fodrive.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "de.fodrive.app"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 36
+        // Bei jedem Play-Store-Upload erhöhen!
+        versionCode = 2
+        versionName = "1.1.0"
+        manifestPlaceholders["appLabel"] = "@string/app_name"
+    }
+
+    signingConfigs {
+        if (keystoreProps.getProperty("storeFile") != null) {
+            create("upload") {
+                storeFile = file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
+    // "play" = Play-Store-Version (ohne Android Auto), "full" = private Version mit Android-Auto-Dashboard
+    flavorDimensions += "dist"
+    productFlavors {
+        create("play") {
+            dimension = "dist"
+            signingConfig = signingConfigs.findByName("upload")
+        }
+        create("full") {
+            dimension = "dist"
+            // Zum einfachen Installieren per adb mit dem Debug-Key signiert
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     buildTypes {
@@ -22,7 +57,15 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Zum einfachen Installieren mit dem Debug-Key signiert
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
+        }
+        // Test-Version, die parallel zur normalen App installiert werden kann (eigene Paket-ID, kein Signaturkonflikt)
+        create("beta") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".beta"
+            versionNameSuffix = "-beta"
+            manifestPlaceholders["appLabel"] = "FoDrive Beta"
+            matchingFallbacks += listOf("release")
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -57,6 +100,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
 
-    // Android Auto
-    implementation("androidx.car.app:app:1.4.0")
+    // Android Auto – nur in der privaten Variante "full"
+    "fullImplementation"("androidx.car.app:app:1.4.0")
 }

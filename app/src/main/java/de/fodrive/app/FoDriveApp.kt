@@ -4,6 +4,9 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import de.fodrive.app.data.Graph
+import de.fodrive.app.util.Lang
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -19,12 +22,10 @@ class FoDriveApp : Application() {
         super.onCreate()
         Graph.init(this)
 
-        val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_TRACKING, "Fahrtaufzeichnung", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Zeigt an, dass eine Fahrt aufgezeichnet wird"
-            }
-        )
+        // Kanalname folgt der App-Sprache (createNotificationChannel aktualisiert Name/Beschreibung)
+        appScope.launch {
+            Graph.settings.flow.map { it.language }.distinctUntilChanged().collect { createChannel() }
+        }
 
         Configuration.getInstance().apply {
             userAgentValue = packageName
@@ -33,6 +34,15 @@ class FoDriveApp : Application() {
         }
 
         recoverInterruptedTrips()
+    }
+
+    private fun createChannel() {
+        val res = Lang.wrap(this)
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(CHANNEL_TRACKING, res.getString(R.string.channel_tracking), NotificationManager.IMPORTANCE_LOW).apply {
+                description = res.getString(R.string.channel_tracking_desc)
+            }
+        )
     }
 
     /** Fahrten, deren Aufzeichnung durch einen Absturz/Kill unterbrochen wurde, abschließen */
@@ -50,7 +60,7 @@ class FoDriveApp : Application() {
                         endTime = end,
                         durationMs = end - t.startTime,
                         pointCount = count,
-                        name = t.name ?: "Fahrt (unterbrochen)",
+                        name = t.name ?: Lang.wrap(this@FoDriveApp).getString(R.string.trip_interrupted),
                     )
                 )
             }

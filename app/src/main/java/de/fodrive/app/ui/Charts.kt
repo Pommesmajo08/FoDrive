@@ -1,5 +1,9 @@
 package de.fodrive.app.ui
 
+import androidx.compose.ui.res.stringResource
+import de.fodrive.app.R
+import de.fodrive.app.util.Fmt
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -23,7 +27,6 @@ import androidx.compose.ui.unit.sp
 import de.fodrive.app.ui.theme.AccelColor
 import de.fodrive.app.ui.theme.BrakeColor
 import de.fodrive.app.ui.theme.LatColor
-import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.hypot
@@ -46,8 +49,8 @@ fun LineChart(
     ys: List<Float>,
     color: Color,
     modifier: Modifier = Modifier,
-    yFormat: (Float) -> String = { String.format(Locale.GERMANY, "%.0f", it) },
-    xFormat: (Float) -> String = { String.format(Locale.GERMANY, "%.0f", it) },
+    yFormat: (Float) -> String = { String.format(Fmt.locale, "%.0f", it) },
+    xFormat: (Float) -> String = { String.format(Fmt.locale, "%.0f", it) },
     zeroBased: Boolean = false,
 ) {
     val tm = rememberTextMeasurer()
@@ -106,6 +109,8 @@ fun LineChart(
 /** G-G-Diagramm: alle Messpunkte einer Fahrt als Streudiagramm */
 @Composable
 fun GGDiagram(longs: List<Double>, lats: List<Double>, modifier: Modifier = Modifier) {
+    val accelLabel = stringResource(R.string.chart_accel)
+    val brakeLabel = stringResource(R.string.chart_brake)
     val tm = rememberTextMeasurer()
     val style = TextStyle(fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     val grid = MaterialTheme.colorScheme.outlineVariant
@@ -121,7 +126,7 @@ fun GGDiagram(longs: List<Double>, lats: List<Double>, modifier: Modifier = Modi
         for (i in 1..rings) {
             val rr = r * (i * 0.25f) / maxMag
             drawCircle(grid, rr, c, style = Stroke(1.2f, pathEffect = if (i % 2 == 1) PathEffect.dashPathEffect(floatArrayOf(6f, 6f)) else null))
-            if (i % 2 == 0 || rings <= 2) label(tm, String.format(Locale.GERMANY, "%.2fg", i * 0.25f), style, c.x + 4f, c.y - rr - 7f)
+            if (i % 2 == 0 || rings <= 2) label(tm, String.format(Fmt.locale, "%.2fg", i * 0.25f), style, c.x + 4f, c.y - rr - 7f)
         }
         drawLine(grid, Offset(c.x - r, c.y), Offset(c.x + r, c.y), 1f)
         drawLine(grid, Offset(c.x, c.y - r), Offset(c.x, c.y + r), 1f)
@@ -134,14 +139,14 @@ fun GGDiagram(longs: List<Double>, lats: List<Double>, modifier: Modifier = Modi
             }
             drawCircle(col.copy(alpha = 0.55f), 3.2f, Offset(c.x + la / maxMag * r, c.y - lo / maxMag * r))
         }
-        label(tm, "Beschl.", style, c.x, 6f, center = true)
-        label(tm, "Bremsen", style, c.x, size.height - 6f, center = true)
+        label(tm, accelLabel, style, c.x, 6f, center = true)
+        label(tm, brakeLabel, style, c.x, size.height - 6f, center = true)
     }
 }
 
 /** Einfaches Balkendiagramm */
 @Composable
-fun BarChart(values: List<Float>, labels: List<String>, color: Color, modifier: Modifier = Modifier, valueFormat: (Float) -> String = { String.format(Locale.GERMANY, "%.0f", it) }) {
+fun BarChart(values: List<Float>, labels: List<String>, color: Color, modifier: Modifier = Modifier, valueFormat: (Float) -> String = { String.format(Fmt.locale, "%.0f", it) }) {
     val tm = rememberTextMeasurer()
     val style = TextStyle(fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     val track = MaterialTheme.colorScheme.surfaceContainerHigh

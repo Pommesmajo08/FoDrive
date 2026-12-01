@@ -1,0 +1,30 @@
+FoDrive convierte tu móvil en un registrador de datos de conducción con estilo de carreras. Inicia un viaje con un toque y mira en directo lo que hace tu coche.
+
+<b>EN DIRECTO MIENTRAS CONDUCES</b>
+• Velocímetro rojo luminoso con marcas de máximo y límite
+• Medidor G con estela y valores máximos de aceleración, frenada y curvas
+• Crono 0–50 y 0–100 km/h automático con temporizador de salida en directo
+• Distancia, tiempo de conducción, velocidad media, altitud, desnivel, rumbo
+• Precisión GPS y satélites de un vistazo
+• Aviso de velocidad opcional con tono
+
+<b>CADA VIAJE EN DETALLE</b>
+• Mapa con la ruta coloreada según la velocidad
+• Perfil de velocidad y de altitud
+• Diagrama G-G y aceleración longitudinal en el tiempo
+• Puntuación de estilo de conducción de 0 a 100
+• Coste estimado de combustible
+• Exportación en GPX o CSV
+
+<b>ESTADÍSTICAS Y RÉCORDS</b>
+Distancia total, kilómetros por día, velocidad máxima, mejor 0–100, fuerzas G más altas y más.
+
+<b>FUNCIONA EN CUALQUIER SOPORTE</b>
+FoDrive aprende por sí solo la dirección de marcha en las primeras aceleraciones y frenadas – da igual cómo esté montado el móvil. La grabación continúa con la pantalla apagada.
+
+<b>TUS DATOS SE QUEDAN CONTIGO</b>
+Sin cuenta, sin anuncios, sin seguimiento. Todos los viajes se guardan solo en tu dispositivo.
+
+Idiomas: Español, Deutsch, English, Français, Italiano. Unidades: km/h o mph.
+
+Nota: no manipules el móvil mientras conduces. Inicia la grabación antes de salir y respeta siempre las normas de tráfico. FoDrive no es un instrumento de medición certificado para fines oficiales o de seguridad.
