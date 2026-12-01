@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121218"/><stop offset="1" stop-color="#050507"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="940" cy="200" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF1E2D" stop-opacity="0.30"/><stop offset="1" stop-color="#FF1E2D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="160" cy="380" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A8000F" stop-opacity="0.35"/><stop offset="1" stop-color="#A8000F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcg" x1="838" y1="0" x2="1031" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A8000F"/><stop offset="0.5" stop-color="#FF1E2D"/><stop offset="1" stop-color="#FF6A3D"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF1E2D"/><stop offset="1" stop-color="#FF1E2D" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <style>
+      .brand { font-family: 'Roboto Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif; font-weight: 800; font-style: italic; }
+      .txt { font-family: 'Roboto Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif; }
+      .lbl { font-family: 'Roboto Condensed','Arial Narrow',Arial,sans-serif; font-size: 12px; font-weight: 700; fill: #8E8E9A; }
+    </style>
+  </defs>
+  <rect width="1200" height="400" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="400" rx="28" fill="url(#grid)"/>
+  <rect width="1200" height="400" rx="28" fill="url(#glow2)"/>
+  <circle cx="940" cy="200" r="260" fill="url(#glow)"/>
+
+  <!-- Speed-Streifen -->
+  <g opacity="0.55">
+    <rect x="70" y="300" width="260" height="3" rx="1.5" fill="url(#line)"/>
+    <rect x="110" y="314" width="180" height="2" rx="1" fill="url(#line)"/>
+    <rect x="90" y="326" width="120" height="2" rx="1" fill="url(#line)"/>
+  </g>
+
+  <!-- Logo -->
+  <text x="72" y="168" class="brand" font-size="112" fill="#F4F4F7" letter-spacing="2">FO<tspan fill="#FF1E2D">DRIVE</tspan></text>
+  <rect x="76" y="188" width="120" height="5" rx="2.5" fill="url(#line)"/>
+  <text x="76" y="236" class="txt" font-size="26" font-weight="700" fill="#F4F4F7">Dein Auto. Deine Daten. Live.</text>
+  <text x="76" y="270" class="txt" font-size="19" fill="#8E8E9A">GPS-Tracking · G-Kräfte · 0–100 km/h · Fahrstil-Score · Android Auto</text>
+
+  <!-- Tacho -->
+  <path d="M 837.81 259.00 A 118 118 0 1 1 1042.19 259.00" fill="none" stroke="#1C1C24" stroke-width="16" stroke-linecap="round"/>
+  <line x1="860.3" y1="246.0" x2="849.9" y2="252.0" stroke="#FF1E2D" stroke-opacity="1" stroke-width="3.2" stroke-linecap="round"/><text x="874.2" y="242.0" text-anchor="middle" class="lbl">0</text><line x1="845.3" y1="225.4" x2="839.5" y2="226.9" stroke="#FF1E2D" stroke-opacity="1" stroke-width="1.6" stroke-linecap="round"/><line x1="848.0" y1="200.0" x2="836.0" y2="200.0" stroke="#FF1E2D" stroke-opacity="1" stroke-width="3.2" stroke-linecap="round"/><text x="864.0" y="204.0" text-anchor="middle" class="lbl">30</text><line x1="845.3" y1="174.6" x2="839.5" y2="173.1" stroke="#FF1E2D" stroke-opacity="1" stroke-width="1.6" stroke-linecap="round"/><line x1="860.3" y1="154.0" x2="849.9" y2="148.0" stroke="#FF1E2D" stroke-opacity="1" stroke-width="3.2" stroke-linecap="round"/><text x="874.2" y="166.0" text-anchor="middle" class="lbl">60</text><line x1="870.7" y1="130.7" x2="866.5" y2="126.5" stroke="#FF1E2D" stroke-opacity="1" stroke-width="1.6" stroke-linecap="round"/><line x1="894.0" y1="120.3" x2="888.0" y2="109.9" stroke="#FF1E2D" stroke-opacity="1" stroke-width="3.2" stroke-linecap="round"/><text x="902.0" y="138.2" text-anchor="middle" class="lbl">90</text><line x1="914.6" y1="105.3" x2="913.1" y2="99.5" stroke="#FF1E2D" stroke-opacity="1" stroke-width="1.6" stroke-linecap="round"/><line x1="940.0" y1="108.0" x2="940.0" y2="96.0" stroke="#FF1E2D" stroke-opacity="1" stroke-width="3.2" stroke-linecap="round"/><text x="940.0" y="128.0" text-anchor="middle" class="lbl">120</text><line x1="965.4" y1="105.3" x2="966.9" y2="99.5" stroke="#FF1E2D" stroke-opacity="1" stroke-width="1.6" stroke-linecap="round"/><line x1="986.0" y1="120.3" x2="992.0" y2="109.9" stroke="#FF1E2D" stroke-opacity="1" stroke-width="3.2" stroke-linecap="round"/><text x="978.0" y="138.2" text-anchor="middle" class="lbl">150</text><line x1="1009.3" y1="130.7" x2="1013.5" y2="126.5" stroke="#FF1E2D" stroke-opacity="1" stroke-width="1.6" stroke-linecap="round"/><line x1="1019.7" y1="154.0" x2="1030.1" y2="148.0" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round"/><text x="1005.8" y="166.0" text-anchor="middle" class="lbl">180</text><line x1="1034.7" y1="174.6" x2="1040.5" y2="173.1" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/><line x1="1032.0" y1="200.0" x2="1044.0" y2="200.0" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round"/><text x="1016.0" y="204.0" text-anchor="middle" class="lbl">210</text><line x1="1034.7" y1="225.4" x2="1040.5" y2="226.9" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/><line x1="1019.7" y1="246.0" x2="1030.1" y2="252.0" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round"/><text x="1005.8" y="242.0" text-anchor="middle" class="lbl">240</text>
+  <path d="M 837.81 259.00 A 118 118 0 0 1 1030.92 124.78" fill="none" stroke="url(#arcg)" stroke-width="34" stroke-linecap="round" opacity="0.45" filter="url(#blur)"/>
+  <path d="M 837.81 259.00 A 118 118 0 0 1 1030.92 124.78" fill="none" stroke="url(#arcg)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="1030.9" cy="124.8" r="15" fill="#FFFFFF" opacity="0.22"/>
+  <circle cx="1030.9" cy="124.8" r="6" fill="#FFFFFF"/>
+  <line x1="1065.7" y1="176.0" x2="1075.6" y2="174.1" stroke="#FF6A3D" stroke-width="4" stroke-linecap="round"/>
+  <text x="940" y="224" text-anchor="middle" class="brand" font-size="78" fill="#F4F4F7">170</text>
+  <text x="940" y="252" text-anchor="middle" class="txt" font-size="15" font-weight="700" letter-spacing="4" fill="#8E8E9A">KM/H</text>
+  <text x="940" y="276" text-anchor="middle" class="txt" font-size="14" font-weight="700" letter-spacing="1.5" fill="#FF6A3D">MAX 199</text>
+
+  <!-- REC -->
+  <g transform="translate(894,138)">
+    <rect width="92" height="22" rx="11" fill="#FF1E2D" fill-opacity="0.15"/>
+    <circle cx="14" cy="11" r="4" fill="#FF1E2D"/>
+    <text x="24" y="16" class="txt" font-size="12" font-weight="700" letter-spacing="1.5" fill="#FF1E2D">REC 12:48</text>
+  </g>
+</svg>

@@ -123,6 +123,7 @@ Kein ViewModel-Layer – Composables lesen direkt aus `Graph` (Service-Locator) 
 | `car/DashboardRenderer.kt` | `SurfaceCallback`: zeichnet mit `android.graphics.Canvas` bei ~30 fps Tacho, G-Meter, Kacheln und den Button; `onClick(x, y)` löst Start/Stopp aus |
 | `tools/android-auto-test.bat`, `tools/dhu-fodrive.ini` | Startet die DHU (adb forward 5277, 1280×720, Touch). Kopie liegt als „Android Auto Test.bat“ auf dem Desktop |
 | `FoDrive.apk` | Zuletzt gebaute Release-APK (mit Debug-Key signiert) |
+| `README.md`, `docs/banner.svg` | Projekt-README im Racing-Look (für GitHub); Banner ist ein handgebautes SVG mit Tacho |
 
 **Bibliotheken:** Compose BOM 2024.12.01 (Material3, material-icons-extended), activity-compose 1.9.3,
 lifecycle 2.8.7, navigation-compose 2.8.5, Room 2.6.1 (KSP 2.0.21-1.0.28), coroutines 1.9.0,
