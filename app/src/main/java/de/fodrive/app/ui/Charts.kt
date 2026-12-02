@@ -106,6 +106,60 @@ fun LineChart(
     }
 }
 
+/** Eine Linie für [MultiLineChart] */
+class ChartSeries(val xs: List<Float>, val ys: List<Float>, val color: Color)
+
+/** Mehrere Linien übereinander (z. B. Fahrtenvergleich), Y-Achse ab 0, mit leichtem Glow */
+@Composable
+fun MultiLineChart(
+    series: List<ChartSeries>,
+    modifier: Modifier = Modifier,
+    yFormat: (Float) -> String = { String.format(Fmt.locale, "%.0f", it) },
+    xFormat: (Float) -> String = { String.format(Fmt.locale, "%.0f", it) },
+) {
+    val tm = rememberTextMeasurer()
+    val style = TextStyle(fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val grid = MaterialTheme.colorScheme.outlineVariant
+    Canvas(modifier) {
+        val valid = series.filter { it.xs.size >= 2 && it.xs.size == it.ys.size }
+        if (valid.isEmpty()) return@Canvas
+        val left = 40.sp.toPx()
+        val bottom = 18.sp.toPx()
+        val top = 8f
+        val right = 8f
+        val w = size.width - left - right
+        val h = size.height - top - bottom
+        val y0 = 0f
+        val y1 = max(1f, valid.maxOf { it.ys.max() }) * 1.08f
+        val x0 = 0f
+        val x1 = max(1e-3f, valid.maxOf { it.xs.last() })
+        fun px(x: Float) = left + (x - x0) / (x1 - x0) * w
+        fun py(y: Float) = top + h - (y - y0) / (y1 - y0) * h
+
+        for (i in 0..4) {
+            val v = y0 + (y1 - y0) * i / 4f
+            val y = py(v)
+            drawLine(grid, Offset(left, y), Offset(left + w, y), 1f)
+            label(tm, yFormat(v), style, left - 6f, y, alignRight = true)
+        }
+        for (i in 0..2) {
+            val v = x0 + (x1 - x0) * i / 2f
+            label(tm, xFormat(v), style, px(v), top + h + bottom / 2f + 2f, center = i == 1, alignRight = i == 2)
+        }
+        for (s in valid) {
+            val step = max(1, s.xs.size / 900)
+            val line = Path()
+            var first = true
+            for (i in s.xs.indices step step) {
+                val x = px(s.xs[i]); val y = py(s.ys[i])
+                if (first) { line.moveTo(x, y); first = false } else line.lineTo(x, y)
+            }
+            drawPath(line, s.color.copy(alpha = 0.18f), style = Stroke(width = 9f, join = StrokeJoin.Round, cap = StrokeCap.Round))
+            drawPath(line, s.color, style = Stroke(width = 2.5f, join = StrokeJoin.Round, cap = StrokeCap.Round))
+        }
+    }
+}
+
 /** G-G-Diagramm: alle Messpunkte einer Fahrt als Streudiagramm */
 @Composable
 fun GGDiagram(longs: List<Double>, lats: List<Double>, modifier: Modifier = Modifier) {

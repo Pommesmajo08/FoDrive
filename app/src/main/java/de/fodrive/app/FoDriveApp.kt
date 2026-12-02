@@ -4,7 +4,10 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import de.fodrive.app.data.Graph
+import android.os.SystemClock
+import de.fodrive.app.tracking.LiveState
 import de.fodrive.app.util.Lang
+import de.fodrive.app.widget.FoDriveWidget
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.CoroutineScope
@@ -34,6 +37,33 @@ class FoDriveApp : Application() {
         }
 
         recoverInterruptedTrips()
+        keepWidgetUpdated()
+    }
+
+    /** Widget bei Start/Stopp sofort, während einer Fahrt alle 5 s und bei neuen/gelöschten Fahrten aktualisieren */
+    private fun keepWidgetUpdated() {
+        appScope.launch {
+            var lastRecording: Boolean? = null
+            var lastUpdate = 0L
+            LiveState.state.collect { s ->
+                val now = SystemClock.elapsedRealtime()
+                if (s.recording != lastRecording || (s.recording && now - lastUpdate > 5_000)) {
+                    lastRecording = s.recording
+                    lastUpdate = now
+                    FoDriveWidget.requestUpdate(this@FoDriveApp)
+                }
+            }
+        }
+        appScope.launch {
+            Graph.db.tripDao().observeFinishedCount().distinctUntilChanged().collect {
+                FoDriveWidget.requestUpdate(this@FoDriveApp)
+            }
+        }
+        appScope.launch {
+            Graph.settings.flow.map { it.language to it.useMph }.distinctUntilChanged().collect {
+                FoDriveWidget.requestUpdate(this@FoDriveApp)
+            }
+        }
     }
 
     private fun createChannel() {

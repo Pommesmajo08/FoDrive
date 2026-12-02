@@ -138,4 +138,25 @@
         <item>N</item><item>NE</item><item>E</item><item>SE</item>
         <item>S</item><item>SO</item><item>O</item><item>NO</item>
     </string-array>
+
+    <!-- Roadmap: Backup, Auto-Start, Widget, Vergleich -->
+    <string name="settings_section_backup">Sauvegarde et restauration</string>
+    <string name="backup_create">Créer une sauvegarde</string>
+    <string name="backup_restore">Restaurer</string>
+    <string name="backup_note">Enregistre tous les trajets et réglages dans un fichier (p. ex. Google Drive ou Téléchargements). Lors de la restauration, les trajets existants sont conservés et les doublons ignorés.</string>
+    <string name="backup_working">En cours…</string>
+    <string name="backup_done">Sauvegarde enregistrée : %1$d trajets</string>
+    <string name="restore_done">Restauré : %1$d nouveaux trajets, %2$d déjà présents</string>
+    <string name="backup_failed">Erreur – le fichier n’a pas pu être traité</string>
+    <string name="settings_auto_start">Démarrage auto avec Android Auto</string>
+    <string name="settings_auto_start_sub">Lance l’enregistrement dès que FoDrive s’ouvre dans la voiture et l’arrête à la déconnexion d’Android Auto</string>
+    <string name="car_auto_started">Enregistrement démarré automatiquement</string>
+    <string name="widget_desc">Données en direct et démarrage/arrêt</string>
+    <string name="widget_last_trip">Dernier trajet</string>
+    <string name="widget_no_trips">Aucun trajet – appuie sur START</string>
+    <string name="compare_title">Comparer</string>
+    <string name="compare_hint">Appui long sur un trajet pour en comparer deux</string>
+    <string name="compare_selected">%1$d sur 2 sélectionnés</string>
+    <string name="compare_speed_by_distance">Vitesse selon la distance (%1$s)</string>
+    <string name="compare_routes">Itinéraires</string>
 </resources>

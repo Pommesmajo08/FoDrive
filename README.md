@@ -94,7 +94,9 @@ Full-screen dashboard with speedometer and G-meter right on the car display, sta
 | 🎯 **G-G diagram** | All accelerations of the trip as a scatter plot |
 | ⛽ **Costs** | Estimated fuel used and fuel cost (consumption & price adjustable) |
 | ✏️ **Manage** | Rename, delete and export trips as **GPX** or **CSV** |
+| ⚔️ **Compare** | Long-press two trips → head-to-head: both routes on one map, speed over distance, every stat side by side with the winner highlighted |
 | 📊 **Statistics** | Total km, drive time, km per day, personal records |
+| 📱 **Widget** | Home screen widget in racing look: last trip when idle, live speed while driving, start/stop with one tap |
 
 ### Settings
 | | |
@@ -104,6 +106,8 @@ Full-screen dashboard with speedometer and G-meter right on the car display, sta
 | 🔆 **Display** | Keep the screen on while recording |
 | 🚨 **Speed limit** | Your own limit with optional alert sound |
 | ⛽ **Vehicle** | Consumption (l/100 km) and fuel price for the cost estimate |
+| 🚗 **Android Auto** | Auto-start recording when FoDrive opens in the car, auto-stop on disconnect (FoDrive only) |
+| 💾 **Backup** | Save all trips and settings to one file and restore them – duplicates are skipped |
 
 ---
 
@@ -182,6 +186,7 @@ weighs less on a 100 km trip than on a 5 km trip.
 - **All data comes from the phone** – the car doesn't need to provide anything, every Android Auto-capable vehicle works.
 - Large, **always visible start/stop button** right on the dashboard.
 - Start recording on the phone or in the car – both views stay in sync.
+- Optional **auto-start**: recording begins as soon as FoDrive opens in the car and ends when Android Auto disconnects.
 
 > [!IMPORTANT]
 > FoDrive uses Android Auto's navigation interface for its dashboard and is therefore intended for
@@ -324,10 +329,11 @@ The internet is only used for OpenStreetMap map tiles. You can export your data 
 - [x] Android Auto dashboard
 - [x] Multilingual: German, English, French, Spanish, Italian
 - [x] Two versions: with Android Auto (FoDrive) and without (FoDrive Lite)
-- [ ] Auto-start when connecting to Android Auto
-- [ ] Compare trips & route segments
-- [ ] Backup & restore
-- [ ] Home screen widget
+- [x] Auto-start with Android Auto
+- [x] Compare trips
+- [x] Backup & restore
+- [x] Home screen widget
+- [ ] Route segments (timed sections you drive repeatedly)
 
 ---
 

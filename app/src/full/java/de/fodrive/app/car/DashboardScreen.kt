@@ -32,12 +32,16 @@ class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifec
     private val res = Lang.Res(carContext)
     private val renderer = DashboardRenderer(carContext) { toggleRecording() }
 
+    /** true, wenn diese Sitzung die Aufnahme per Auto-Start begonnen hat → beim Trennen wieder beenden */
+    private var autoStarted = false
+
     init {
         lifecycle.addObserver(this)
     }
 
     override fun onCreate(owner: LifecycleOwner) {
         carContext.getCarService(AppManager::class.java).setSurfaceCallback(renderer)
+        maybeAutoStart()
         // Schaltfläche aktualisieren, wenn die Aufnahme (auch vom Handy aus) startet/stoppt
         lifecycleScope.launch {
             LiveState.state.map { it.recording }.distinctUntilChanged().drop(1).collect { invalidate() }
@@ -49,6 +53,22 @@ class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifec
 
     override fun onDestroy(owner: LifecycleOwner) {
         renderer.stop()
+        // Android Auto wurde getrennt → automatisch gestartete Fahrt beenden
+        if (autoStarted && LiveState.state.value.recording) TrackingService.stop(carContext)
+    }
+
+    private fun maybeAutoStart() {
+        if (!Graph.settings.current.autoStartCar || LiveState.state.value.recording) return
+        val granted = ContextCompat.checkSelfPermission(carContext, Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!granted) return
+        try {
+            TrackingService.start(carContext)
+            autoStarted = true
+            toast(res.str(R.string.car_auto_started))
+        } catch (e: Exception) {
+            toast(res.str(R.string.car_start_failed))
+        }
     }
 
     override fun onGetTemplate(): Template {
@@ -68,6 +88,8 @@ class DashboardScreen(carContext: CarContext) : Screen(carContext), DefaultLifec
     }
 
     private fun toggleRecording() {
+        // Manuelle Bedienung hat Vorrang vor dem Auto-Stopp
+        autoStarted = false
         if (LiveState.state.value.recording) {
             TrackingService.stop(carContext)
             return

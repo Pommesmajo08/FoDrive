@@ -43,9 +43,10 @@ private fun darkMapFilter(): android.graphics.ColorMatrixColorFilter {
     )
 }
 
+/** Dunkle osmdroid-Karte, an den Lifecycle gebunden */
 @SuppressLint("ClickableViewAccessibility")
 @Composable
-fun TripMap(points: List<TrackPoint>, modifier: Modifier = Modifier) {
+private fun rememberDarkMapView(): MapView {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val mapView = remember {
@@ -80,6 +81,12 @@ fun TripMap(points: List<TrackPoint>, modifier: Modifier = Modifier) {
             mapView.onDetach()
         }
     }
+    return mapView
+}
+
+@Composable
+fun TripMap(points: List<TrackPoint>, modifier: Modifier = Modifier) {
+    val mapView = rememberDarkMapView()
     AndroidView(factory = { mapView }, modifier = modifier, update = { mv ->
         if (mv.tag == points.size) return@AndroidView
         mv.tag = points.size
@@ -123,4 +130,43 @@ private fun drawRoute(mv: MapView, points: List<TrackPoint>) {
     val zoom = { mv.zoomToBoundingBox(box, false, 40) }
     if (mv.width > 0 && mv.height > 0) mv.post { zoom() } else mv.addOnFirstLayoutListener { _, _, _, _, _ -> zoom() }
     mv.invalidate()
+}
+
+/** Mehrere Routen übereinander (Fahrtenvergleich); Farben als ARGB-Int */
+@Composable
+fun RoutesMap(routes: List<Pair<List<TrackPoint>, Int>>, modifier: Modifier = Modifier) {
+    val mapView = rememberDarkMapView()
+    val key = routes.joinToString { it.first.size.toString() }
+    AndroidView(factory = { mapView }, modifier = modifier, update = { mv ->
+        if (mv.tag == key) return@AndroidView
+        mv.tag = key
+        mv.overlays.clear()
+        val all = ArrayList<GeoPoint>()
+        // in umgekehrter Reihenfolge zeichnen, damit Route A oben liegt
+        for ((points, color) in routes.reversed()) {
+            if (points.size < 2) continue
+            val geo = points.map { GeoPoint(it.lat, it.lon) }
+            all += geo
+            mv.overlays.add(Polyline(mv).apply {
+                setPoints(geo)
+                outlinePaint.color = (color and 0x00FFFFFF) or (0x40 shl 24)
+                outlinePaint.strokeWidth = 24f
+                outlinePaint.strokeCap = android.graphics.Paint.Cap.ROUND
+                infoWindow = null
+            })
+            mv.overlays.add(Polyline(mv).apply {
+                setPoints(geo)
+                outlinePaint.color = color
+                outlinePaint.strokeWidth = 9f
+                outlinePaint.strokeCap = android.graphics.Paint.Cap.ROUND
+                infoWindow = null
+            })
+        }
+        if (all.size >= 2) {
+            val box = BoundingBox.fromGeoPoints(all).increaseByScale(1.25f)
+            val zoom = { mv.zoomToBoundingBox(box, false, 40) }
+            if (mv.width > 0 && mv.height > 0) mv.post { zoom() } else mv.addOnFirstLayoutListener { _, _, _, _, _ -> zoom() }
+        }
+        mv.invalidate()
+    })
 }

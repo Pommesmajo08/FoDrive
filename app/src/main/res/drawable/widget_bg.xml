@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- dunkler Verlauf -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <gradient android:angle="270" android:startColor="#FF17171D" android:endColor="#FF09090C" />
+        </shape>
+    </item>
+    <!-- rotes Gluehen unten links -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <gradient
+                android:type="radial"
+                android:centerX="0.1"
+                android:centerY="1.0"
+                android:gradientRadius="260dp"
+                android:startColor="#40A8000F"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+    <!-- feiner roter Rand -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <stroke android:width="1dp" android:color="#66FF1E2D" />
+        </shape>
+    </item>
+</layer-list>

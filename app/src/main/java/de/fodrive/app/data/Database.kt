@@ -105,6 +105,29 @@ interface TripDao {
 
     @Query("UPDATE trips SET name = :name WHERE id = :id")
     suspend fun rename(id: Long, name: String?)
+
+    @Query("SELECT * FROM trips WHERE id = :id")
+    suspend fun getTrip(id: Long): Trip?
+
+    @Query("SELECT * FROM trips WHERE finished = 1 ORDER BY startTime")
+    suspend fun allFinished(): List<Trip>
+
+    @Query("SELECT * FROM trips WHERE finished = 1 ORDER BY startTime DESC LIMIT 1")
+    suspend fun lastTrip(): Trip?
+
+    @Query("SELECT COUNT(*) FROM trips WHERE finished = 1")
+    fun observeFinishedCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM trips WHERE startTime = :start")
+    suspend fun countByStart(start: Long): Int
+
+    /** Fahrt samt Messpunkten mit neuen IDs einfügen (Backup-Import) */
+    @Transaction
+    suspend fun insertTripWithPoints(trip: Trip, points: List<TrackPoint>): Long {
+        val id = insertTrip(trip.copy(id = 0))
+        points.chunked(500).forEach { chunk -> insertPoints(chunk.map { it.copy(id = 0, tripId = id) }) }
+        return id
+    }
 }
 
 @Database(entities = [Trip::class, TrackPoint::class], version = 1, exportSchema = false)

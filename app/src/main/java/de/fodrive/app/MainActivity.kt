@@ -51,6 +51,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import de.fodrive.app.ui.CompareScreen
 import de.fodrive.app.ui.FitText
 import de.fodrive.app.ui.HistoryScreen
 import de.fodrive.app.ui.LiveScreen
@@ -138,9 +139,15 @@ private fun AppNav() {
         NavHost(nav, startDestination = "live", modifier = Modifier.padding(padding)) {
             val openTrip: (Long) -> Unit = { nav.navigate("trip/$it") }
             composable("live") { LiveScreen(onOpenTrip = openTrip) }
-            composable("history") { HistoryScreen(onOpenTrip = openTrip) }
+            composable("history") { HistoryScreen(onOpenTrip = openTrip, onCompare = { a, b -> nav.navigate("compare/$a/$b") }) }
             composable("stats") { StatsScreen() }
             composable("settings") { SettingsScreen() }
+            composable(
+                "compare/{a}/{b}",
+                arguments = listOf(navArgument("a") { type = NavType.LongType }, navArgument("b") { type = NavType.LongType }),
+            ) {
+                CompareScreen(it.arguments?.getLong("a") ?: 0L, it.arguments?.getLong("b") ?: 0L, onBack = { nav.popBackStack() })
+            }
             composable("trip/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) {
                 TripDetailScreen(it.arguments?.getLong("id") ?: 0L, onBack = { nav.popBackStack() })
             }

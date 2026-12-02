@@ -137,4 +137,25 @@
         <item>N</item><item>NO</item><item>O</item><item>SO</item>
         <item>S</item><item>SW</item><item>W</item><item>NW</item>
     </string-array>
+
+    <!-- Roadmap: Backup, Auto-Start, Widget, Vergleich -->
+    <string name="settings_section_backup">Backup &amp; Wiederherstellung</string>
+    <string name="backup_create">Backup erstellen</string>
+    <string name="backup_restore">Backup wiederherstellen</string>
+    <string name="backup_note">Speichert alle Fahrten und Einstellungen in einer Datei (z. B. Google Drive oder Downloads). Beim Wiederherstellen bleiben vorhandene Fahrten erhalten, doppelte werden übersprungen.</string>
+    <string name="backup_working">Wird bearbeitet…</string>
+    <string name="backup_done">Backup gespeichert: %1$d Fahrten</string>
+    <string name="restore_done">Wiederhergestellt: %1$d neue Fahrten, %2$d bereits vorhanden</string>
+    <string name="backup_failed">Fehler – die Datei konnte nicht verarbeitet werden</string>
+    <string name="settings_auto_start">Automatisch mit Android Auto starten</string>
+    <string name="settings_auto_start_sub">Startet die Aufnahme, sobald FoDrive im Auto geöffnet wird, und beendet sie beim Trennen von Android Auto</string>
+    <string name="car_auto_started">Fahrtaufzeichnung automatisch gestartet</string>
+    <string name="widget_desc">Live-Daten und Start/Stopp</string>
+    <string name="widget_last_trip">Letzte Fahrt</string>
+    <string name="widget_no_trips">Noch keine Fahrten – tippe auf START</string>
+    <string name="compare_title">Vergleich</string>
+    <string name="compare_hint">Fahrt lange drücken, um Fahrten zum Vergleich auszuwählen</string>
+    <string name="compare_selected">%1$d von 2 ausgewählt</string>
+    <string name="compare_speed_by_distance">Geschwindigkeit über die Strecke (%1$s)</string>
+    <string name="compare_routes">Strecken</string>
 </resources>

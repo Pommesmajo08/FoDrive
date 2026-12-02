@@ -16,6 +16,8 @@ data class AppSettings(
     val fuelPrice: Double = 1.75,
     /** "" = Systemsprache, sonst Sprachcode (de, en, fr, …) */
     val language: String = "",
+    /** Nur Variante "full": Aufnahme automatisch starten, wenn FoDrive in Android Auto geöffnet wird */
+    val autoStartCar: Boolean = false,
 )
 
 class SettingsRepo(context: Context) {
@@ -32,6 +34,7 @@ class SettingsRepo(context: Context) {
         consumptionL100 = prefs.getString("consumption", null)?.toDoubleOrNull() ?: 7.0,
         fuelPrice = prefs.getString("fuelPrice", null)?.toDoubleOrNull() ?: 1.75,
         language = prefs.getString("language", null) ?: "",
+        autoStartCar = prefs.getBoolean("autoStartCar", false),
     ).also { Lang.code = it.language }
 
     fun update(block: (AppSettings) -> AppSettings) {
@@ -44,6 +47,7 @@ class SettingsRepo(context: Context) {
             .putString("consumption", s.consumptionL100.toString())
             .putString("fuelPrice", s.fuelPrice.toString())
             .putString("language", s.language)
+            .putBoolean("autoStartCar", s.autoStartCar)
             .apply()
         Lang.code = s.language
         _flow.value = s

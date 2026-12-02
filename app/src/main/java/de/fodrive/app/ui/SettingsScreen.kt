@@ -38,6 +38,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.booleanResource
+import de.fodrive.app.util.Backup
+import kotlinx.coroutines.launch
 import de.fodrive.app.R
 import de.fodrive.app.data.Graph
 import de.fodrive.app.ui.theme.RacingFont
@@ -81,6 +95,14 @@ fun SettingsScreen() {
             )
         }
 
+        if (booleanResource(R.bool.has_android_auto)) {
+            SectionCard(stringResource(R.string.settings_section_car)) {
+                SwitchRow(
+                    stringResource(R.string.settings_auto_start), stringResource(R.string.settings_auto_start_sub), s.autoStartCar,
+                ) { v -> repo.update { it.copy(autoStartCar = v) } }
+            }
+        }
+
         SectionCard(stringResource(R.string.settings_section_vehicle)) {
             NumberField(stringResource(R.string.settings_consumption), Fmt.decimalInput(s.consumptionL100)) { txt ->
                 txt.replace(',', '.').toDoubleOrNull()?.let { v -> repo.update { it.copy(consumptionL100 = v.coerceIn(0.0, 50.0)) } }
@@ -90,6 +112,8 @@ fun SettingsScreen() {
             }
         }
 
+        BackupSection()
+
         SectionCard(stringResource(R.string.settings_section_howto)) {
             Text(
                 stringResource(R.string.settings_howto),
@@ -97,6 +121,75 @@ fun SettingsScreen() {
             )
         }
         Spacer(Modifier.height(8.dp))
+    }
+}
+
+/** Backup erstellen / wiederherstellen über den System-Dateiauswahldialog */
+@Composable
+private fun BackupSection() {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf<String?>(null) }
+
+    fun run(block: suspend () -> String) {
+        busy = true
+        status = ctx.getString(R.string.backup_working)
+        scope.launch {
+            status = try { block() } catch (e: Exception) { ctx.getString(R.string.backup_failed) }
+            busy = false
+        }
+    }
+
+    val createLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        if (uri != null) run { ctx.getString(R.string.backup_done, Backup.export(ctx, uri).trips) }
+    }
+    val openLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) run {
+            val r = Backup.import(ctx, uri)
+            ctx.getString(R.string.restore_done, r.trips, r.skipped)
+        }
+    }
+
+    SectionCard(stringResource(R.string.settings_section_backup)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ActionPill(stringResource(R.string.backup_create), Icons.Filled.Backup, filled = true, enabled = !busy, modifier = Modifier.weight(1f)) {
+                createLauncher.launch(Backup.suggestedFileName())
+            }
+            ActionPill(stringResource(R.string.backup_restore), Icons.Filled.Restore, filled = false, enabled = !busy, modifier = Modifier.weight(1f)) {
+                openLauncher.launch(arrayOf("*/*"))
+            }
+        }
+        status?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = if (busy) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+        }
+        Text(
+            stringResource(R.string.backup_note),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun ActionPill(label: String, icon: ImageVector, filled: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier
+            .height(52.dp)
+            .clip(shape)
+            .background(
+                if (filled) Brush.horizontalGradient(listOf(RedDeep, Red))
+                else Brush.verticalGradient(listOf(Surface2, Color(0xFF131318)))
+            )
+            .border(1.dp, if (filled) Color.White.copy(alpha = 0.22f) else Red.copy(alpha = 0.45f), shape)
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 10.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = Color.White.copy(alpha = if (enabled) 1f else 0.4f), modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        FitText(label.uppercase(), maxSize = 13f, letterSpacingEm = 0.06f, color = Color.White.copy(alpha = if (enabled) 1f else 0.4f))
     }
 }
 

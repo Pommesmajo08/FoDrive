@@ -143,4 +143,26 @@
         <item>N</item><item>NE</item><item>E</item><item>SE</item>
         <item>S</item><item>SW</item><item>W</item><item>NW</item>
     </string-array>
+
+    <!-- Roadmap: Backup, Auto-Start, Widget, Vergleich -->
+    <string name="settings_section_backup">Backup &amp; restore</string>
+    <string name="backup_create">Create backup</string>
+    <string name="backup_restore">Restore backup</string>
+    <string name="backup_note">Saves all trips and settings to a file (e.g. Google Drive or Downloads). When restoring, existing trips are kept and duplicates are skipped.</string>
+    <string name="backup_working">Working…</string>
+    <string name="backup_done">Backup saved: %1$d trips</string>
+    <string name="restore_done">Restored: %1$d new trips, %2$d already present</string>
+    <string name="backup_failed">Error – the file could not be processed</string>
+    <string name="settings_auto_start">Auto-start with Android Auto</string>
+    <string name="settings_auto_start_sub">Starts recording when FoDrive opens in the car and ends it when Android Auto disconnects</string>
+    <string name="car_auto_started">Trip recording started automatically</string>
+    <string name="widget_desc">Live data and start/stop</string>
+    <string name="widget_last_trip">Last trip</string>
+    <string name="widget_no_trips">No trips yet – tap START</string>
+    <string name="compare_title">Compare</string>
+    <string name="compare_hint">Long-press a trip to select trips for comparison</string>
+    <string name="compare_selected">%1$d of 2 selected</string>
+    <string name="compare_speed_by_distance">Speed over distance (%1$s)</string>
+    <string name="compare_routes">Routes</string>
+    <string name="settings_section_car" translatable="false">Android Auto</string>
 </resources>

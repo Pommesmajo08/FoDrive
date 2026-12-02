@@ -75,10 +75,6 @@ Gradle selbst muss nicht installiert werden – der Wrapper (`gradlew`) lädt Gr
 - `local.properties` → `sdk.dir=C\:/Users/<NAME>/AndroidDev/sdk` (Forward-Slashes verwenden! Datei ist in `.gitignore`)
 - `tools/android-auto-test.bat` → Variable `SDK` und Pfad zur `dhu-fodrive.ini`
 
-### Projekt übertragen
-Das Projekt ist **noch kein Git-Repository**. Zum Mitnehmen den Ordner ohne `app\build`, `build`, `.gradle`,
-`.kotlin` kopieren – oder besser `git init` + privates GitHub-Repo anlegen (`.gitignore` ist vorhanden).
-
 ---
 
 ## 3. Funktionsumfang
@@ -133,6 +129,10 @@ signiert. Android-Auto-Code, -Manifest und -Ressourcen liegen in `app/src/full/`
 | `util/Lang.kt` | App-Sprache: `Lang.options`, `Lang.code` (aus Einstellungen), `Lang.wrap(context)`, `Lang.Res` (für CarContext) |
 | `res/values*/strings.xml` | Alle UI-Texte. `values/` = Englisch (Fallback), `values-de/`, `-fr/`, `-es/`, `-it/` |
 | `util/Exporter.kt` | GPX/CSV in `cacheDir/exports`, Teilen über FileProvider |
+| `util/Backup.kt` | Backup/Restore: GZIP-JSON (`.fodrive`), gestreamt mit `JsonWriter`/`JsonReader`; Import überspringt Fahrten mit gleicher `startTime`, übernimmt Einstellungen (außer Sprache) |
+| `ui/CompareScreen.kt` | Fahrtenvergleich (Route `compare/{a}/{b}`): VS-Kopf, `RoutesMap` (A rot, B weiß), `MultiLineChart` Tempo über Strecke, `CompareRow` mit gespiegelten Balken und Gewinner-Hervorhebung |
+| `widget/FoDriveWidget.kt` | Home-Screen-Widget (klassische RemoteViews, `res/layout/widget_fodrive.xml`, `res/xml/widget_info.xml`): Leerlauf = letzte Fahrt, Aufnahme = Live-Tempo; Button startet/stoppt `TrackingService` per PendingIntent. Aktualisierung aus `FoDriveApp.keepWidgetUpdated()` |
+| `res/values/bools.xml` | `has_android_auto` = false (main) / true (`src/full/res/values/bools.xml`) – blendet die Android-Auto-Einstellungen in der Lite-Version aus |
 | `full: car/FoDriveCarService.kt` | `CarAppService` (Kategorie NAVIGATION, `ALLOW_ALL_HOSTS_VALIDATOR`) + `FoDriveSession` |
 | `full: car/DashboardScreen.kt` | `NavigationTemplate` mit ActionStrip (Start/Stopp), registriert den SurfaceCallback, Berechtigungen/Start des Service |
 | `full: car/DashboardRenderer.kt` | `SurfaceCallback`: zeichnet mit `android.graphics.Canvas` bei ~30 fps Tacho, G-Meter, Kacheln und den Button; `onClick(x, y)` löst Start/Stopp aus |
@@ -200,6 +200,11 @@ Konvention: `gLong` + = beschleunigen, − = bremsen; `gLat` + = rechts. Im G-Me
 ## 6. Aktueller Stand & offene Punkte
 
 **Erledigt und gebaut:** komplette Handy-App, Racing-Design, Android-Auto-Dashboard. Release-Build läuft fehlerfrei.
+**Version 1.2.0 (02.12.2026):** Roadmap-Punkte umgesetzt – Auto-Start mit Android Auto (Einstellung `autoStartCar`,
+Start in `DashboardScreen.maybeAutoStart()` beim Öffnen von FoDrive im Auto, Stopp in `onDestroy` beim Trennen,
+nur wenn auto-gestartet), Backup & Wiederherstellung (Einstellungen), Home-Screen-Widget, Fahrtenvergleich
+(im Verlauf Fahrt lange drücken → zweite antippen → „Vergleich“). Noch **nicht auf dem Gerät getestet**.
+Offen aus der Roadmap: Strecken-Segmente (wiederkehrende Abschnitte mit Zeitnahme).
 
 **Getestet:**
 - Auf dem Handy des Nutzers installiert (per adb, Gerät `002783617001683`). Modell/Android-Version noch nicht ermittelt.
@@ -244,6 +249,9 @@ DHU-Konfiguration: `tools\dhu-fodrive.ini` (1280×720, 160 dpi, Touch, Nachtmodu
 - `sed` mit Windows-Pfaden in Ersetzungen vermeiden (`\U`, `\f`, `\t` werden interpretiert) → Python oder Edit-Tool nutzen.
 - In `TripDetailScreen` gibt es lokale Variablen namens `de` (Locale) – vollqualifizierte Namen `de.fodrive...`
   sind dort verdeckt → Importe verwenden.
+- Widget-Layouts (RemoteViews): nur erlaubte Views verwenden (FrameLayout, LinearLayout, TextView, ImageView, …) –
+  ein einfaches `<View>` führt zu „Widget kann nicht geladen werden“ (`Class not allowed to be inflated android.view.View`,
+  im Logcat des Launchers unter `AppWidgetHostView`).
 - In Composables Room-Flows immer mit `remember { dao.observe...() }` erzeugen, sonst wird bei jeder Recomposition neu abonniert.
 - Build mit Git Bash: `export JAVA_HOME="/c/Users/<NAME>/AndroidDev/jdk17" && ./gradlew assembleRelease`.
 - „Prozess kann nicht auf die Datei zugreifen“ / `clean` schlägt fehl → `./gradlew --stop` und neu bauen (Gradle-Daemon hält Lint-Jars offen).
